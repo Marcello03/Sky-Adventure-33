@@ -1,0 +1,18 @@
+TEST Test gl_compatibility (1152, 720) 16468
+Draws 6579 primitives 502734
+RUN 1 mean=17.30 p95=24.96 p99=25.46
+Draws 6570 primitives 500624
+RUN 2 mean=17.24 p95=25.09 p99=25.62
+Draws 6553 primitives 496598
+RUN 3 mean=16.60 p95=25.67 p99=26.86
+Shadow test true
+Draws 3788 primitives 257042
+RUN 4 mean=11.07 p95=17.18 p99=17.41
+CROWNS { "amber": 66, "cedar": 348, "leader": 11, "lime": 229 } FERNS 42
+MINE (-5, 7, 8) 5
+MINE (-5, 2, 8) 4
+REMOVED truetrue drops 1
+RELOAD truetrue same true
+VENTURE true
+HOME true saved true
+

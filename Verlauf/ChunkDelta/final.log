@@ -1,0 +1,27 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 4.1 Metal - 89.4 - Compatibility - Using Device: Apple - Apple M3
+
+/Users/marcelloverzino/Library/Application Support/Godot/app_userdata/Patch-ovZfDy
+Create 0
+Base 0
+width 4 init ms 17.345 slots 1161 groups 110 tiles 80
+Grouped4 0
+Cut4 0
+us median 193 p95 263 max 279 tiles/edit 2.0 writes/edit 6.09375
+width 8 init ms 16.379 slots 1161 groups 110 tiles 17
+Grouped8 0
+Cut8 0
+us median 400 p95 507 max 534 tiles/edit 2.0 writes/edit 6.09375
+bulk 39 tiles 10 us 849
+bulk 39 tiles 10 us 1255
+bulk 39 tiles 10 us 792
+bulk 39 tiles 10 us 948
+STRESS OK
+load steps 14 peak us 1534 total us 19371
+aim @StaticBody3D@63607:<StaticBody3D#1768889088289> expected @StaticBody3D@63607:<StaticBody3D#1768889088289> strikes 3
+Impact 0
+Mined 0
+pickup grove_ore OK
+walk (123.0, 1.350184, 5.0) -> (123.0, 1.350842, 4.099998)
+PLAY OK
+DONE

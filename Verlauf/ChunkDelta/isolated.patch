@@ -1,0 +1,26 @@
+--- survival.gd	2026-12-19 10:20:39
++++ survival.gd
+@@ -1394,11 +1394,13 @@
+ 			return true
+ 	return false
+ 
++var test_delta
+ func _target() -> Dictionary:
+ 	var origin := camera.global_position
+ 	var query := PhysicsRayQueryParameters3D.create(origin, origin - camera.global_basis.z * REACH, 1)
+ 	query.exclude = [player.get_rid()]
+-	return get_world_3d().direct_space_state.intersect_ray(query)
++	var found:=get_world_3d().direct_space_state.intersect_ray(query)
++	return test_delta.resolve(found) if test_delta else found
+ 
+ func _hits_required(kind: int, tool: String) -> int:
+ 	if tool=="hammer" and kind in [2,6]:
+@@ -1646,6 +1648,8 @@
+ 	_refresh_block(cell)
+ 	for side in SIDES:
+ 		_refresh_block(cell + side)
++
++	if test_delta:test_delta.edit([cell])
+ 
+ func _remove_plant(cell: Vector3i) -> void:
+ 	if plants.has(cell):

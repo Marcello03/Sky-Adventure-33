@@ -1,0 +1,11 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 4.1 Metal - 89.4 - Compatibility - Using Device: Apple - Apple M3
+
+width 16 active 64 fps 403.528859879648 p95 ms 3.598 max 4.913 static MB 51.869138 mesh avg ms 0.81461111111111 collider avg ms 0.49979166666667 quads 74505 unmerged 105514
+reload OK (511.5, -1.0, 512.5)
+width 32 active 16 fps 408.249705932634 p95 ms 7.488 max 9.133 static MB 50.849966 mesh avg ms 3.20469230769231 collider avg ms 2.38817307692308 quads 70563 unmerged 101446
+reload OK (511.5, -1.0, 512.5)
+width 32 active 16 fps 430.03932172048 p95 ms 7.23 max 8.602 static MB 50.850158 mesh avg ms 3.20217307692308 collider avg ms 2.40615384615385 quads 70563 unmerged 101446
+reload OK (511.5, -1.0, 512.5)
+width 16 active 64 fps 399.403889694631 p95 ms 4.952 max 5.847 static MB 51.872798 mesh avg ms 0.81036574074074 collider avg ms 0.49342592592593 quads 74505 unmerged 105514
+reload OK (511.5, -1.0, 512.5)

@@ -1,0 +1,43 @@
+extends SceneTree
+func _initialize():
+	call_deferred("render")
+func render():
+	var v=SubViewport.new()
+	v.size=Vector2i(512,512)
+	v.transparent_bg=true
+	v.render_target_update_mode=SubViewport.UPDATE_ALWAYS
+	v.own_world_3d=true
+	v.msaa_3d=Viewport.MSAA_4X
+	root.add_child(v)
+	
+	var c=Camera3D.new()
+	v.add_child(c)
+	c.projection=Camera3D.PROJECTION_ORTHOGONAL
+	c.size=1.56
+	c.position=Vector3(.7,1,4)
+	c.look_at(Vector3.ZERO)
+	for i in 2:
+		var l=DirectionalLight3D.new()
+		v.add_child(l)
+		l.rotation_degrees=Vector3(-48,35 if i else -45,0)
+		l.light_energy=.73 if i else .47
+		l.shadow_enabled=i==1
+	for file in DirAccess.get_files_at("res://art/arsenal"):
+		if not file.ends_with(".glb"): continue
+		var holder=Node3D.new()
+		v.add_child(holder)
+		var item=load("res://art/arsenal/"+file).instantiate()
+		holder.add_child(item)
+		var bar=file.contains("ingot")
+		var sword=file.contains("sword")
+		item.position.y=0 if bar else (-.19 if sword else -.11)
+		holder.rotation.z=.25 if bar else -.67
+		c.size=.53 if bar else (.76 if sword else .71)
+		for i in 4: await process_frame
+		await RenderingServer.frame_post_draw
+		var im=v.get_texture().get_image()
+		im.resize(160,160,Image.INTERPOLATE_LANCZOS)
+		im.fix_alpha_edges()
+		print(file,im.save_png("res://art/arsenal/"+file.get_basename()+".png"))
+		holder.free()
+	quit()

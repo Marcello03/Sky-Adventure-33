@@ -1,0 +1,14 @@
+Sky Adventure · Heute Abend
+
+1. ZIP ganz entpacken. Git installieren, falls es fehlt. Codex mit deinem eigenen Konto öffnen.
+2. In Codex den entpackten Ordner mit SkyAdventure.bundle auswählen. Diesen Text senden:
+
+Bitte richte nur das Projekt ein. Lies ANLEITUNG.md. Klone SkyAdventure.bundle mit git clone -b team/uebergabe-01 SkyAdventure.bundle Sky-Adventure-Nacht in einen neuen Unterordner. Prüfe HEAD 8c73500 und git status. Erstelle dort den Branch items/stock. Prüfe die Verfügbarkeit von Git, Godot und Blender und nenne mir den vollständigen Pfad zum Öffnen in Codex. Noch nichts programmieren und nichts veröffentlichen.
+
+3. In Codex jetzt den neuen Unterordner Sky-Adventure-Nacht als Projekt öffnen. In einem neuen Chat schreiben:
+
+Lies AGENTS.md, README.md, TEAM.md, VISION.md und SCHICHT.md. Übernimm den Auftrag für die Nachtschicht aus TEAM.md Schritt 4 und führe ihn gemäss SCHICHT.md aus. Bei der Abgabe bitte auch das Rückgabebundle erstellen und prüfen. Nicht hochladen.
+
+4. Am Schluss die Datei Stock-Rueckgabe.bundle und die genannte Commit-ID direkt an Marcello schicken.
+
+ANLEITUNG.md enthält die manuellen Schritte und die Rückgabe. Die aktuellen Dokumente nach dem Klonen sind IM Projekt. Spiele nur mit eigenen Testwelten. Keine Zugangsdaten teilen.

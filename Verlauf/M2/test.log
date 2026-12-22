@@ -1,0 +1,20 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 4.1 Metal - 89.4 - Compatibility - Using Device: Apple - Apple M3
+
+disabled true
+(0.0, 1.350104, 10.0)16468
+exit 14(-6.0, -0.649163, 2.120013)
+exit 29(-6.0, 0.442565, 3.320059)
+exit 44(-6.0, 0.534231, 4.520058)
+exit 59(-6.0, 1.190028, 5.211978)
+exit 74(-6.0, 1.615476, 6.37258)
+exit 89(-6.0, 1.350463, 7.197473)
+exit 104(-6.0, 1.350463, 7.197473)
+ms 10.3915333333333
+placed (0, 1, 8)true65
+reload truetrue
+removed true saved true
+chest true
+decoration removed true
+foam 1.0 -> 0.0
+legacy 16470false

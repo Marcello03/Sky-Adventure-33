@@ -1,0 +1,60 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 4.1 Metal - 89.4 - Compatibility - Using Device: Apple - Apple M3
+
+/Users/marcelloverzino/Library/Application Support/Godot/app_userdata/Journey-rOGfgi
+Create 0
+at (132.0, 1.350184, 14.0) hp 8 Lichtwald  ·  Wachtburg
+Geradeaus zur Burg, links zur Mine, rechts zum Oststeg.
+arrived (132.0, 1.350832, 11.83999) hp 8 food 4
+at (132.0, 1.350832, 11.83999) hp 8 Lichtwald  ·  Wachtburg
+Geradeaus zur Burg, links zur Mine, rechts zum Oststeg.
+at (170.3173, 1.35084, 11.89679) hp 8 Lichtwald  ·  Oststeg
+Hinter dem zweiten Steg wartet der Sonnenhof.
+at (208.7149, 1.350839, 11.95367) hp 8 Lichtwald  ·  Oststeg
+Hinter dem zweiten Steg wartet der Sonnenhof.
+arrived (239.9928, 1.350827, 11.99999) hp 8 food 4
+at (239.9928, 1.350827, 11.99999) hp 8 Lichtwald  ·  Sonnenhof
+Entzünde die beiden Feuerschalen an den Seiten mit E.
+arrived (240.0006, 1.350834, 9.840009) hp 8 food 4
+aim (240.0006, 1.970834, 9.840009) facing (-0.000305, -0.2479, -0.968786)
+focus 0
+Wolf 0
+fight 0 hero 7
+at (240.0006, 1.350834, 9.840009) hp 7 Lichtwald  ·  Sonnenhof
+Entzünde die türkise Schale mit E.
+arrived (243.9926, 1.350934, 13.99231) hp 7 food 4
+aim (243.9926, 1.970934, 13.99231) facing (0.003581, -0.228365, 0.973569)
+focus 1
+Wolf 0
+fight 0 hero 6
+at (243.9926, 1.350934, 13.99231) hp 8 Lichtwald  ·  Sonnenhof
+Beide Siegel leuchten! Öffne die Truhe mit E.
+arrived (244.0006, 1.350831, 11.83232) hp 8 food 3
+aim (244.0006, 1.970831, 11.83232) facing (0.970148, -0.228457, 0.081362)
+focus 2
+at (244.0006, 1.350831, 11.83232) hp 8 Lichtwald  ·  Sonnenhof
+Hinter der Truhe glimmt ein Siegel.
+at (205.8445, 1.350842, 11.94661) hp 8 Lichtwald  ·  Oststeg
+Hinter dem zweiten Steg wartet der Sonnenhof.
+arrived (187.8461, 1.350838, 12.00047) hp 8 food 3
+Bridge 0
+at (187.8461, 1.350838, 12.00047) hp 8 Lichtwald  ·  Oststeg
+Hinter dem zweiten Steg wartet der Sonnenhof.
+at (149.5289, 1.350839, 12.00017) hp 8 Lichtwald  ·  Oststeg
+Folge den Laternen über den Steg zum Sonnenhof.
+arrived (131.9301, 1.35086, 12.00001) hp 8 food 3
+at (131.9301, 1.35086, 12.00001) hp 8 Lichtwald  ·  Wachtburg
+Geradeaus zur Burg, links zur Mine, rechts zum Oststeg.
+arrived (132.0014, 1.350823, 3.840331) hp 8 food 3
+at (132.0014, 1.350823, 3.840331) hp 8 Lichtwald  ·  Wachtburg
+Hinter den Mauern vor Pfeilen schützen. Beim Sprung ausweichen.
+at (131.9843, 1.350838, -8.129816) hp 8 Lichtwald  ·  Wachtburg
+Dornfang besiegen. Bei Wurzeln zwei Blöcke zur Seite gehen.
+arrived (132.0, 1.350842, -11.00976) hp 3 food 0
+{ "6": 0, "7": 0, "sun_loot": 1, "1": 0, "2": 0, "5": 0, "0": 0, "3": 0, "4": 0 }{ "gold": 12, "fragment": 2, "cooked": 2, "ingot": 1, "grove_bar": 2 }
+at (132.0, 1.350842, -11.00976) hp 3 Lichtwald  ·  Wachtburg
+Mit E die Truhe links vom Haupttor öffnen. Hainstahl mitnehmen.
+arrived (129.9647, 1.350826, -6.929184) hp 3 food 0
+Loot 0
+Review 0
+Home 14

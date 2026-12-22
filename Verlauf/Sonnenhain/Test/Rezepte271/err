@@ -1,0 +1,7 @@
+film.swift:10:15: warning: 'copyCGImage(at:actualTime:)' was deprecated in macOS 15.0: Use generateCGImageAsynchronouslyForTime:completionHandler: instead
+ 8 | g.requestedTimeToleranceAfter=g.requestedTimeToleranceBefore
+ 9 | for t in a.dropFirst(3) {
+10 |  let cg=try g.copyCGImage(at:CMTime(seconds:Double(t)!,preferredTimescale:600),actualTime:nil)
+   |               `- warning: 'copyCGImage(at:actualTime:)' was deprecated in macOS 15.0: Use generateCGImageAsynchronouslyForTime:completionHandler: instead
+11 |  try NSBitmapImageRep(cgImage:cg).representation(using:.jpeg,properties:[.compressionFactor:0.91])!.write(to:URL(fileURLWithPath:t+".jpg"))
+12 | }

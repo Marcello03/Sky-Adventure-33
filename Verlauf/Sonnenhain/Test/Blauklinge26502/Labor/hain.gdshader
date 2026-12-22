@@ -1,0 +1,32 @@
+shader_type spatial;
+uniform bool leaves=false;
+varying float tint;
+varying vec3 local;
+void vertex(){
+	local=VERTEX;
+	vec3 pos=MODEL_MATRIX[3].xyz;
+	tint=fract(sin(dot(pos,vec3(11.3,17.7,5.4)))*413.4);
+	if(leaves){
+		float w=sin(TIME*1.65+dot(pos.xz,vec2(.55,.33)));
+		VERTEX.y+=w*.042*(VERTEX.x+.55);
+		VERTEX.x+=.022*w;
+	}
+}
+void fragment(){
+	vec3 base=COLOR.rgb;
+	if(OUTPUT_IS_SRGB){
+		base=1.055*pow(base,vec3(1.0/2.4))-.055;
+	}
+	vec3 p=floor(local*(leaves?vec3(6.,8.,6.):vec3(14.,4.,14.)));
+	float patch=fract(sin(dot(p,vec3(16.3,52.1,7.2)))*635.1);
+	base*=.93+.14*patch;
+	if(leaves){
+		base*=mix(vec3(.77,.80,.86),vec3(1.25,1.01,.68),tint);
+		EMISSION=base*vec3(.22,.21,.105);
+	}else{
+		base*=mix(.94,1.08,tint);
+		EMISSION=base*vec3(.17,.123,.075);
+	}
+	ALBEDO=base;
+	ROUGHNESS=.87;
+}

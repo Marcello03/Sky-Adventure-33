@@ -1,0 +1,49 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 4.1 Metal - 89.4 - Compatibility - Using Device: Apple - Apple M3
+
+/Users/marcelloverzino/Library/Application Support/Godot/app_userdata/Sonnenhain-Keller-18105
+left sharp Die Bruchlandung
+Blick hoch zum Grasrand  ·  Erde mit Linksklick lösen.
+Bank 0
+{ "position": (-5.0, -0.029896, 18.5), "normal": (0.0, 0.0, 1.0), "face_index": -1, "collider_id": 401764011252, "collider": @StaticBody3D@5686:<StaticBody3D#401764011252>, "shape": 0, "rid": RID(56590489097698) }
+Open 0
+going up
+0 (-5.0, -0.649164, 19.32) (0.0, 0.0, -4.8) wall false
+10 (-5.0, -0.350825, 18.80093) (0.0, 5.699999, 0.0) wall true
+20 (-5.0, 0.355293, 18.58756) (0.0, 3.033331, -4.8) wall false
+30 (-5.0, 0.616404, 17.80094) (0.0, 0.366665, 0.0) wall true
+40 (-5.0, 0.43307, 17.80093) (0.0, -2.300002, 0.0) wall true
+50 (-5.0, 1.056759, 17.80094) (0.0, 4.366665, 0.0) wall true
+60 (-5.0, 1.540695, 17.18837) (0.0, 1.699998, -4.8) wall false
+70 (-5.0, 1.579584, 16.38837) (0.0, -0.966668, -4.8) wall false
+80 (-5.0, 1.350837, 15.58837) (0.0, 0.0, -4.8) wall false
+dock (-5.0, 1.350839, 14.78835) Die Bruchlandung
+E  ·  Untersuche das beschädigte Luftschiff.
+Ship 0
+Repair 0
+Wood 0
+{ "position": (-5.721942, 1.14, 15.66309), "normal": (0.0, 1.0, 0.0), "face_index": -1, "collider_id": 1207674407064, "collider": @StaticBody3D@21698:<StaticBody3D#1207674407064>, "shape": 0, "rid": RID(194132521800814) }
+wood 1
+Pick 0
+tool ["sharp", "dirt", "wood", "stone_pick", "", "", "", "", "", ""]
+walk (0.0, 0.0, 12.0) (0.004047, 1.350842, 11.77337) Im Burgkeller  ·  Eisenerz 0/1
+Folge dem Steinweg zur Burg. Vor dem Tor rechts zu den blauen Pilzen.
+walk (0.0, 0.0, -3.0) (-0.000007, 1.350839, -3.026588) Im Burgkeller  ·  Eisenerz 0/1
+Suche den Torbogen mit der goldenen Raute rechts vor der Burg.
+walk (3.0, 0.0, -3.0) (3.119888, 1.350839, -2.998939) Im Burgkeller  ·  Eisenerz 0/1
+Suche den Torbogen mit der goldenen Raute rechts vor der Burg.
+Gate 0
+walk (7.0, 0.0, -3.0) (7.119895, 1.350834, -3.000037) Im Burgkeller  ·  Eisenerz 0/1
+Linksklick halten  ·  Räume die Erde in der Mitte des Bogens weg.
+aim (9, 0, -3) { "position": (8.523019, 0.5, -3.000009), "normal": (0.0, 1.0, 0.0), "face_index": -1, "collider_id": 1207976396970, "collider": @StaticBody3D@21704:<StaticBody3D#1207976396970>, "shape": 0, "rid": RID(194184061408372) }
+aim (9, -1, -3) { "position": (8.683573, -0.5, -3.000006), "normal": (0.0, 1.0, 0.0), "face_index": -1, "collider_id": 1207926065319, "collider": @StaticBody3D@21703:<StaticBody3D#1207926065319>, "shape": 0, "rid": RID(194175471473779) }
+Steps 0
+walk (12.0, 0.0, -3.0) (12.00312, -3.649435, -2.999995) Im Burgkeller  ·  Eisenerz 0/1
+Folge den leuchtenden Pilzen die Treppe hinab.
+Cave 0
+walk (16.0, 0.0, -3.0) (16.0034, -6.649163, -2.999995) Im Burgkeller  ·  Eisenerz 0/1
+Baue eine silberne Eisenader am Fuss der Treppe ab.
+Vein 0
+aim (19, -6, -3) { "position": (18.5, -6.004866, -2.999999), "normal": (-1.0, 0.0, 0.0), "face_index": -1, "collider_id": 1208228055225, "collider": @StaticBody3D@21709:<StaticBody3D#1208228055225>, "shape": 0, "rid": RID(194227011081337) }
+Ore 0
+MINE PASS

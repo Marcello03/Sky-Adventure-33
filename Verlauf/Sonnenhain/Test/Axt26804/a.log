@@ -1,0 +1,82 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 4.1 Metal - 89.4 - Compatibility - Using Device: Apple - Apple M3
+
+/Users/marcelloverzino/Library/Application Support/Godot/app_userdata/Sonnenhain-Burg-26804
+Ground 0
+Turn0 0
+Turn1 0
+Turn2 0
+Turn3 0
+Turn4 0
+Turn5 0
+left sharp Die Bruchlandung
+Blick hoch zum Grasrand  ·  Erde mit Linksklick lösen.
+Bank 0
+{ "position": (-5.0, -0.029896, 18.5), "normal": (0.0, 0.0, 1.0), "face_index": -1, "collider_id": 420437053739, "collider": @StaticBody3D@6032:<StaticBody3D#420437053739>, "shape": 0, "rid": RID(59730110191420) }
+Live0 0
+Live1 0
+Live2 0
+Live3 0
+Live4 0
+Live5 0
+Live6 0
+Live7 0
+Live8 0
+Live9 0
+Open 0
+going up
+0 (-5.0, -0.649164, 19.32) (0.0, 0.0, -4.8) wall false
+10 (-5.0, -0.350825, 18.80093) (0.0, 5.699999, 0.0) wall true
+20 (-5.0, 0.355293, 18.58756) (0.0, 3.033331, -4.8) wall false
+30 (-5.0, 0.616404, 17.80094) (0.0, 0.366665, 0.0) wall true
+40 (-5.0, 0.43307, 17.80093) (0.0, -2.300002, 0.0) wall true
+50 (-5.0, 1.056759, 17.80094) (0.0, 4.366665, 0.0) wall true
+60 (-5.0, 1.540695, 17.18837) (0.0, 1.699998, -4.8) wall false
+70 (-5.0, 1.579584, 16.38837) (0.0, -0.966668, -4.8) wall false
+80 (-5.0, 1.350837, 15.58837) (0.0, 0.0, -4.8) wall false
+dock (-5.0, 1.350839, 14.78836) Die Bruchlandung
+E  ·  Untersuche das beschädigte Luftschiff.
+Ship 0
+Repair 0
+Wood 0
+{ "position": (-5.721942, 1.14, 15.66309), "normal": (0.0, 1.0, 0.0), "face_index": -1, "collider_id": 1096340795018, "collider": @StaticBody3D@19461:<StaticBody3D#1096340795018>, "shape": 0, "rid": RID(175084341840817) }
+wood 1
+Pick 0
+tool ["stone_axe", "dirt", "wood", "plank", "", "", "", "", "", ""]
+Idle 0
+Drop 0
+0_1.0 0
+0_0.29 0
+0_0.49 0
+0_0.65 0
+1_1.0 0
+1_0.29 0
+1_0.49 0
+1_0.65 0
+walk (0.0, 0.0, 12.0) (-0.066, 1.350834, 11.81235) Im Burgkeller  ·  Eisenerz 0/1
+Geh über die Wiese zur Ruine mit den zwei Türmen.
+Vista 0
+walk (0.0, 0.0, 7.0) (0.000921, 1.350842, 6.932829) Im Burgkeller  ·  Eisenerz 0/1
+Geh über die Wiese zur Ruine mit den zwei Türmen.
+Meadow 0
+walk (0.0, 0.0, -4.0) (-0.000002, 1.350839, -4.027117) Im Burgkeller  ·  Eisenerz 0/1
+Geh über die Wiese zur Ruine mit den zwei Türmen.
+Gate 0
+walk (0.0, 0.0, -9.0) (0.0, 1.350839, -9.067111) Im Burgkeller  ·  Eisenerz 0/1
+Betritt den Hof. Beide Torbögen führen in denselben Keller.
+walk (-3.0, 0.0, -9.0) (-3.039258, 1.350842, -8.99912) Im Burgkeller  ·  Eisenerz 0/1
+Betritt den Hof. Beide Torbögen führen in denselben Keller.
+Door 0
+walk (-3.0, 0.0, -12.0) (-2.99949, 1.350839, -12.03888) Im Burgkeller  ·  Eisenerz 0/1
+Grabe die Erde in der Mitte des Durchgangs weg.
+aim (-3, 0, -14) { "position": (-2.999871, 0.5, -13.50247), "normal": (0.0, 1.0, 0.0), "face_index": -1, "collider_id": 1203849201554, "collider": @StaticBody3D@21597:<StaticBody3D#1203849201554>, "shape": 0, "rid": RID(193432442131465) }
+aim (-3, -1, -14) { "position": (-2.999914, -0.5, -13.66994), "normal": (0.0, 1.0, 0.0), "face_index": -1, "collider_id": 1203798869903, "collider": @StaticBody3D@21596:<StaticBody3D#1203798869903>, "shape": 0, "rid": RID(193423852196872) }
+walk (-3.0, 0.0, -17.0) (-2.999995, -3.649616, -17.00204) Im Burgkeller  ·  Eisenerz 0/1
+Folge den Lichtpilzen hinab zur Portalhalle.
+Steps 0
+walk (-3.0, 0.0, -21.0) (-2.999995, -6.649163, -21.00223) Im Burgkeller  ·  Eisenerz 0/1
+Eisen liegt neben beiden Treppen. Die grünen Adern hinter dem Portal enthalten Fragmente.
+Hall 0
+aim (-5, -6, -21) { "position": (-4.5, -6.007291, -21.00056), "normal": (1.0, 0.0, 0.0), "face_index": -1, "collider_id": 1204100859809, "collider": @StaticBody3D@21602:<StaticBody3D#1204100859809>, "shape": 0, "rid": RID(193475391804430) }
+Ore 0
+MINE PASS

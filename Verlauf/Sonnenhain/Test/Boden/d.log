@@ -1,0 +1,22 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 4.1 Metal - 89.4 - Compatibility - Using Device: Apple - Apple M3
+
+/Users/marcelloverzino/Library/Application Support/Godot/app_userdata/Boden-Wiese-1916
+Root (3.15, 1.350184, 8.78)
+Root 0
+Bank (4.641623, 1.36, 1.0)
+Bank 0
+Hill (4.0, 1.350104, 5.0)
+Hill 0
+Bench (3.0, 1.350184, 10.0)
+Bench 0
+cache 310
+Flat (3.0, 1.350184, 11.0)
+Flat 0
+target (4, 0, 11)
+Dig 0
+place { "position": (4.2, -0.5, 11.0), "normal": (0.0, 1.0, 0.0), "face_index": -1, "collider_id": 553144840263, "collider": @StaticBody3D@8701:<StaticBody3D#553144840263>, "shape": 0, "rid": RID(82489141895593) }
+Filled 0
+Walk 0
+walk (6.140012, 1.350818, 11.0)
+PASS

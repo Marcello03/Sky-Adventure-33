@@ -1,0 +1,77 @@
+TEST Basis gl_compatibility (1152, 720) 16468
+Draws 6580 primitives 502886
+RUN 1 mean=17.29 p95=24.87 p99=27.01
+Draws 6569 primitives 500530
+RUN 2 mean=17.74 p95=25.07 p99=27.59
+Draws 6557 primitives 497437
+RUN 3 mean=17.60 p95=24.78 p99=25.39
+Without Terrain
+Draws 5122 primitives 473264
+RUN 4 mean=16.41 p95=22.74 p99=22.89
+Without Holz
+Draws 6305 primitives 473097
+RUN 5 mean=17.66 p95=24.60 p99=26.34
+Without Laub
+Draws 6090 primitives 440645
+RUN 6 mean=17.52 p95=24.81 p99=27.80
+Without Rest
+Draws 5921 primitives 342313
+RUN 7 mean=16.99 p95=23.21 p99=23.49
+Without sun
+Shadow test true
+Draws 3796 primitives 258110
+RUN 8 mean=12.35 p95=16.76 p99=16.95
+
+TEST Neu gl_compatibility (1152, 720) 16468
+Draws 5204 primitives 504921
+RUN 1 mean=16.07 p95=25.89 p99=27.86
+Draws 5198 primitives 503367
+RUN 2 mean=15.83 p95=23.01 p99=24.81
+Draws 5184 primitives 501443
+RUN 3 mean=16.34 p95=23.11 p99=23.54
+Shadow test true
+Draws 3793 primitives 258890
+RUN 4 mean=11.48 p95=16.91 p99=17.27
+
+TEST Test gl_compatibility (1152, 720) 16468
+Draws 5204 primitives 504864
+RUN 1 mean=15.62 p95=22.58 p99=23.22
+Draws 5199 primitives 503579
+RUN 2 mean=15.25 p95=22.67 p99=22.88
+Draws 5184 primitives 501319
+RUN 3 mean=15.79 p95=22.57 p99=23.06
+Shadow test true
+Draws 3792 primitives 258482
+RUN 4 mean=12.04 p95=16.31 p99=16.56
+BOUNDARY PASS 134 sections, 20 adds and removals
+CROWNS { "amber": 66, "cedar": 348, "leader": 11, "lime": 229 } FERNS 42
+MINE (-5, 7, 8) 5
+MINE (-5, 2, 8) 4
+REMOVED truetrue drops 1
+RELOAD truetrue same true
+VENTURE true
+HOME true saved true
+
+/Users/marcelloverzino/Library/Application Support/Godot/app_userdata/Schatten-qmXAIb
+TEST HD gl_compatibility (1920, 1080) 16468
+Draws 5205 primitives 512663
+RUN 1 mean=19.07 p95=26.56 p99=27.18
+Draws 5192 primitives 508888
+RUN 2 mean=18.02 p95=26.75 p99=27.32
+Draws 5178 primitives 504178
+RUN 3 mean=18.01 p95=26.78 p99=27.14
+Shadow test true
+Draws 3788 primitives 259350
+RUN 4 mean=14.29 p95=20.64 p99=21.07
+
+TEST FullHD gl_compatibility (1920, 1080) 16468
+Draws 5366 primitives 525534
+RUN 1 mean=19.56 p95=27.53 p99=28.51
+Draws 5352 primitives 521551
+RUN 2 mean=19.29 p95=27.30 p99=27.83
+Draws 5337 primitives 515945
+RUN 3 mean=18.98 p95=27.37 p99=28.28
+Shadow test true
+Draws 3911 primitives 265763
+RUN 4 mean=17.23 p95=20.99 p99=21.93
+

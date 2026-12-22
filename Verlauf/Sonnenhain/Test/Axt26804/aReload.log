@@ -1,0 +1,21 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 4.1 Metal - 89.4 - Compatibility - Using Device: Apple - Apple M3
+
+/Users/marcelloverzino/Library/Application Support/Godot/app_userdata/Sonnenhain-Burg-26804
+walk (0.0, 0.0, -23.0) (-0.003621, -6.649161, -22.99758) Erster Waldschlüssel
+Steinschwert an der Werkbank  ·  1 Brett und 0/2 Stein.
+walk (-4.0, 0.0, -23.0) (-4.003627, -6.649161, -23.0) Erster Waldschlüssel
+Steinschwert an der Werkbank  ·  1 Brett und 0/2 Stein.
+walk (3.0, 0.0, -23.0) (3.116376, -6.649164, -23.0) Erster Waldschlüssel
+Steinschwert an der Werkbank  ·  1 Brett und 0/2 Stein.
+walk (3.0, 0.0, -18.0) (3.041917, -6.649167, -19.80084) Erster Waldschlüssel
+Steinschwert an der Werkbank  ·  1 Brett und 0/2 Stein.
+walk (3.0, 0.0, -16.0) (2.934257, -2.092473, -15.94772) Erster Waldschlüssel
+Steinschwert an der Werkbank  ·  1 Brett und 0/2 Stein.
+return (2.934257, -2.649558, -15.94772)
+aim (3, -1, -14) { "position": (2.983123, -1.264298, -14.5), "normal": (0.0, 0.0, -1.0), "face_index": -1, "collider_id": 1194168747676, "collider": @StaticBody3D@21545:<StaticBody3D#1194168747676>, "shape": 0, "rid": RID(189609921238032) }
+aim (3, 0, -14) { "position": (2.983804, -0.5, -14.47984), "normal": (0.0, -1.0, 0.0), "face_index": -1, "collider_id": 1194219079327, "collider": @StaticBody3D@21546:<StaticBody3D#1194219079327>, "shape": 0, "rid": RID(189618511172625) }
+walk (3.0, 0.0, -9.0) (3.055398, 1.717567, -8.987808) Erster Waldschlüssel
+Steinschwert an der Werkbank  ·  1 Brett und 0/2 Stein.
+Return 0
+RELOAD PASS

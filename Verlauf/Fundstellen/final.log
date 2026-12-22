@@ -1,0 +1,23 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 4.1 Metal - 89.4 - Compatibility - Using Device: Apple - Apple M3
+
+/Users/marcelloverzino/Library/Application Support/Godot/app_userdata/Reef-XTOfRb
+Create 0
+Wall 0
+Angle 0
+Cave 0
+drop OK ore
+drop OK fragment
+Standard 0
+(105, -8) visible 665 groups 28 triangles 4400 ms 11.724
+(121, -8) visible 770 groups 87 triangles 2438 ms 10.198
+hit (121.5, 2.0, 5.0)
+Batch 0
+walk (123.0, 1.350184, 5.0) -> (123.0, 1.350836, 4.099998)
+(105, -8) visible 666 groups 28 triangles 4402 ms 11.36
+(121, -8) visible 769 groups 89 triangles 2444 ms 10.379
+hit (120.5, 2.0, 5.0)
+(105, -8) visible 666 groups 28 triangles 4402 ms 11.039
+(121, -8) visible 769 groups 89 triangles 2444 ms 9.579
+hit (120.5, 2.0, 5.0)
+DONE

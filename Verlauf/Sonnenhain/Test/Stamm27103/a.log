@@ -1,0 +1,17 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 4.1 Metal - 89.4 - Compatibility - Using Device: Apple - Apple M3
+
+/Users/marcelloverzino/Library/Application Support/Godot/app_userdata/Sonnenhain-Ernte-27103
+foot (5, 1, 7) cuts {  }
+target (5, 2, 7) expected (5, 2, 7)
+Hit0 0
+damage { (5, 2, 7): 3 }
+target (5, 2, 7) expected (5, 2, 7)
+Hit1 0
+damage { (5, 2, 7): 6 }
+target (5, 2, 7) expected (5, 2, 7)
+Hit2 0
+damage {  }
+Find 0
+Pack 0
+PASS

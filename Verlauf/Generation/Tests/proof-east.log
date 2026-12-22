@@ -1,0 +1,16 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 4.1 Metal - 89.4 - Compatibility - Using Device: Apple - Apple M3
+
+/Users/marcelloverzino/Library/Application Support/Godot/app_userdata/Grove-6vqPSS
+Create 0
+enter ms 55.651 generated 1 added 975 Godot bytes 14265318
+start (132.0, 1.350184, 14.0) keys 9
+W true moving (132.0, 1.350842, 12.39999)
+walk (132.0, 1.350834, 11.91998)
+east (149.039, 1.350827, 11.91999) resident 9 generated 12
+east (167.038, 1.350829, 11.91999) resident 8 generated 14
+east (203.0358, 1.350838, 11.91999) resident 9 generated 21
+east (227.0341, 1.350832, 11.92001) resident 7 generated 25
+east (241.0331, 1.35084, 11.92) resident 6 generated 27
+end (241.1131, 1.350842, 11.92) peak 14257 still 1 max us 7254 freed 22646
+EAST OK

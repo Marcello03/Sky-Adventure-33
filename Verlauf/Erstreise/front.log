@@ -1,0 +1,34 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 4.1 Metal - 89.4 - Compatibility - Using Device: Apple - Apple M3
+
+/Users/marcelloverzino/Library/Application Support/Realms-1Cmlwd
+Create 0
+[](5.0, 1.350184, 5.28)hand1
+Collected wood
+[](5.0, 1.36, 5.28)hand1
+Collected wood
+[](3.0, 1.350104, 0.800803)hand1
+Collected stone
+[](2.3, 1.350184, 2.0)hand2
+Collected stone
+[](14.0, -6.649816, -9.199197)hand1
+Collected fragment
+[](15.0, -6.649816, -9.199197)hand2
+Collected fragment
+[](16.0, -6.649816, -9.199197)hand3
+Collected fragment
+Ready 0
+Seed 1282396982
+Tor (132.0, 8.0) (132.0, 1.350275, 8.084009) HP 8 enemies [15, 5, 5, 5, 5, 5]
+Tor (129.0, 6.0) (129.0401, 1.350275, 6.027855) HP 8 enemies [15, 5, 5, 5, 5, 5]
+Tor (129.0, 1.0) (129.0005, 1.350275, 1.064002) HP 8 enemies [15, 5, 5, 5, 5, 5]
+Tor (132.0, 1.0) (131.9236, 1.350275, 1.001631) HP 8 enemies [15, 0, 0, 5, 5, 5]
+Tor (132.0, -7.0) (131.9996, 1.350275, -6.954016) HP 8 enemies [15, 0, 0, 5, 5, 0]
+Tor (132.0, -10.0) (131.9998, 1.350275, -8.110014) HP 6 enemies [0, 0, 0, 0, 0, 0]
+Tor (127.0, -13.0) (131.9512, 1.350275, -8.15756) HP 6 enemies [0, 0, 0, 0, 0, 0]
+Tor (137.0, -13.0) (132.0002, 1.350275, -8.20463) HP 6 enemies [0, 0, 0, 0, 0, 0]
+RESULT Tor 846 6
+Warning 0
+Return 0
+HOME 1 2
+RELOAD OK

@@ -1,0 +1,8 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Metal 3.2 - Forward+ - Using Device #0: Apple - Apple M3 (Apple9)
+
+TEST ForwardFinal forward_plus (1152, 720) 16468
+READY true
+RUN 1 mean=16.69 p95=17.70 p99=17.89
+RUN 2 mean=16.66 p95=17.71 p99=18.63
+RUN 3 mean=16.66 p95=17.86 p99=18.18

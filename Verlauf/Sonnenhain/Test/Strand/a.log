@@ -1,0 +1,20 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 4.1 Metal - 89.4 - Compatibility - Using Device: Apple - Apple M3
+
+/Users/marcelloverzino/Library/Application Support/Godot/app_userdata/Sonnenhain-Strand-18031
+spawn (-5.0, -0.649896, 21.0) Die Bruchlandung
+E  ·  Hebe den scharfkantigen Stein vor dir auf.
+Start 0
+left sharp Die Bruchlandung
+Linksklick  ·  Schlage die braune Erde im Grasrand frei.
+Bank 0
+{ "position": (-5.0, -0.029896, 18.5), "normal": (0.0, 0.0, 1.0), "face_index": -1, "collider_id": 401713679605, "collider": @StaticBody3D@5686:<StaticBody3D#401713679605>, "shape": 0, "rid": RID(56590489097698) }
+Open 0
+dock (-5.0, -0.649664, 18.80094) Die Bruchlandung
+W + Leertaste  ·  Springe über die Stufe nach oben.
+Ship 0
+SCRIPT ERROR: Assertion failed.
+          at: run (res://probe.gd:62)
+          GDScript backtrace (most recent call first):
+              [0] run (res://probe.gd:62)
+              [1] snap (res://probe.gd:9)

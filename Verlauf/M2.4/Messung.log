@@ -1,0 +1,22 @@
+TEST Alt gl_compatibility (1152, 720) 16468
+Draws 6585 primitives 517448
+RUN 1 mean=17.88 p95=24.98 p99=25.45
+Draws 6575 primitives 515075
+RUN 2 mean=17.31 p95=24.93 p99=27.12
+Draws 6562 primitives 511819
+RUN 3 mean=17.79 p95=25.27 p99=25.80
+Shadow test true
+Draws 3788 primitives 262852
+RUN 4 mean=11.90 p95=17.31 p99=17.56
+
+TEST Licht gl_compatibility (1152, 720) 16468
+Draws 6580 primitives 502859
+RUN 1 mean=17.77 p95=25.17 p99=26.05
+Draws 6569 primitives 500515
+RUN 2 mean=17.44 p95=25.05 p99=26.59
+Draws 6556 primitives 497065
+RUN 3 mean=17.82 p95=24.74 p99=25.26
+Shadow test true
+Draws 3788 primitives 257089
+RUN 4 mean=12.34 p95=17.25 p99=17.34
+

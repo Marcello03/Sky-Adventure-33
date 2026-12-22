@@ -1,0 +1,82 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 4.1 Metal - 89.4 - Compatibility - Using Device: Apple - Apple M3
+
+/Users/marcelloverzino/Library/Application Support/Godot/app_userdata/Journey-rOGfgi
+Create 0
+at (17.0, -6.65, -7.5) hp 8 Erster Waldschlüssel
+Waldschlüssel bereit. Am Tiefentor E drücken.
+arrived (18.99695, -6.649167, -10.49543) hp 8 food 4
+Portal 0
+seed 152978484
+at (132.0, 1.350099, 14.0) hp 8 Lichtwald  ·  Wachtburg  ·  Blick N
+Burg im Norden · Mine im Westen · Sonnenhof im Osten.
+arrived (132.0, 1.350834, 12.0) hp 8 food 4
+at (132.0, 1.350834, 12.0) hp 8 Lichtwald  ·  Wachtburg  ·  Blick N
+Burg im Norden · Mine im Westen · Sonnenhof im Osten.
+at (170.3178, 1.350842, 12.0) hp 8 Lichtwald  ·  Oststeg  ·  Blick O
+Hinter dem zweiten Steg wartet der Sonnenhof.
+at (208.7151, 1.350839, 12.00003) hp 8 Lichtwald  ·  Oststeg  ·  Blick O
+Hinter dem zweiten Steg wartet der Sonnenhof.
+arrived (239.9927, 1.350842, 12.0) hp 8 food 4
+at (239.9927, 1.350842, 12.0) hp 8 Lichtwald  ·  Sonnenhof  ·  Blick O
+Entzünde die beiden Feuerschalen an den Seiten mit E.
+arrived (240.0, 1.350839, 10.00002) hp 8 food 4
+aim (240.0, 1.970839, 10.00002) facing (0.000007, -0.229153, -0.97339)
+focus 0
+Wolf 0
+fight 0 hero 7
+at (240.0, 1.350839, 10.00002) hp 7 Lichtwald  ·  Sonnenhof  ·  Blick O
+Entzünde die türkise Schale mit E.
+arrived (244.2427, 1.350936, 14.24266) hp 7 food 4
+aim (244.2427, 1.970936, 14.24266) facing (-0.132207, -0.256576, 0.957439)
+focus 1
+Wolf 0
+fight 0 hero 6
+at (244.2427, 1.350936, 14.24266) hp 8 Lichtwald  ·  Sonnenhof  ·  Blick W
+Beide Siegel leuchten! Öffne die Truhe mit E.
+arrived (243.9845, 1.350829, 11.85656) hp 8 food 3
+aim (243.9845, 1.970829, 11.85656) facing (0.971453, -0.226936, 0.069137)
+focus 2
+at (243.9845, 1.350829, 11.85656) hp 8 Lichtwald  ·  Sonnenhof  ·  Blick O
+Hinter der Truhe glimmt ein Siegel.
+at (205.988, 1.350832, 11.95394) hp 8 Lichtwald  ·  Oststeg  ·  Blick W
+Zurück nach Westen über die Stege zur Wachtburg.
+arrived (187.9892, 1.350842, 12.00003) hp 8 food 3
+Bridge 0
+at (187.9892, 1.350842, 12.00003) hp 8 Lichtwald  ·  Oststeg  ·  Blick W
+Zurück nach Westen über die Stege zur Wachtburg.
+at (149.6722, 1.350837, 11.99997) hp 8 Lichtwald  ·  Oststeg  ·  Blick W
+Zurück nach Westen über die Stege zur Wachtburg.
+arrived (131.9934, 1.350842, 12.0) hp 8 food 3
+at (131.9934, 1.350842, 12.0) hp 8 Lichtwald  ·  Wachtburg  ·  Blick W
+Sonnenhof geschafft. Durch das Nordtor zu Dornfang.
+at (131.996, 1.350842, 9.2) hp 8 Lichtwald  ·  Wachtburg  ·  Blick N
+Sonnenhof geschafft. Durch das Nordtor zu Dornfang.
+at (131.996, 1.350842, 9.2) hp 8 Lichtwald  ·  Wachtburg  ·  Blick N
+Sonnenhof geschafft. Durch das Nordtor zu Dornfang.
+at (131.996, 1.350842, 9.2) hp 8 Lichtwald  ·  Wachtburg  ·  Blick N
+Sonnenhof geschafft. Durch das Nordtor zu Dornfang.
+at (131.996, 1.350842, 9.2) hp 8 Lichtwald  ·  Wachtburg  ·  Blick N
+Sonnenhof geschafft. Durch das Nordtor zu Dornfang.
+SCRIPT ERROR: Assertion failed.
+          at: walk (res://run.gd:143)
+          GDScript backtrace (most recent call first):
+              [0] walk (res://run.gd:143)
+at (131.996, 1.350842, 9.2) hp 8 Lichtwald  ·  Wachtburg  ·  Blick N
+Sonnenhof geschafft. Durch das Nordtor zu Dornfang.
+at (132.021, 1.350842, -7.938814) hp 8 Lichtwald  ·  Wachtburg  ·  Blick N
+Dornfang besiegen. Bei Wurzeln zwei Blöcke zur Seite gehen.
+arrived (131.9991, 1.35083, -11.13868) hp 7 food 0
+{ "6": 0, "7": 0, "sun_loot": 1, "2": 0, "1": 0, "5": 0, "0": 0, "3": 0, "4": 0 }{ "gold": 12, "fragment": 2, "cooked": 2, "ingot": 1, "grove_bar": 2 }
+at (131.9991, 1.35083, -11.13868) hp 7 Lichtwald  ·  Wachtburg  ·  Blick N
+Westlich vom Tor die Burgtruhe mit E plündern.
+arrived (129.9114, 1.350842, -6.816638) hp 7 food 0
+Loot 0
+Chest 0
+Review 0
+Home 14
+at (19.0, -6.649893, -10.15) hp 7 Hainstahlklinge  ·  2 Hainstahl und 1 Stock
+An der Schlüsselsteinschmiede oder am Amboss mit E schmieden.
+arrived (16.83136, -6.649161, -7.276564) hp 7 food 2
+Forge 0
+PASS

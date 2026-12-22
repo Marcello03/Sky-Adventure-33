@@ -1,0 +1,31 @@
+/Users/marcelloverzino/Downloads/SkyAdventure 2/Verlauf/Sonnenhain/Quelle/hain.py:9: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  mat.use_nodes=True
+Info: Saved as "Sonnenhain.blend"
+INFO Draco is available, use library at /Applications/Blender.app/Contents/Resources/lib/libbf_intern_draco_bridge.dylib
+INFO MeshOptimizer is available, use library at /Applications/Blender.app/Contents/Resources/lib/libbf_intern_meshopt_bridge.dylib
+15:33:59 | INFO: Starting glTF 2.0 export
+15:33:59 | INFO: Extracting primitive: Bough
+15:33:59 | INFO: Primitives created: 1
+15:33:59 | INFO: Extracting primitive: Bud
+15:33:59 | INFO: Primitives created: 1
+15:33:59 | INFO: Extracting primitive: Foot
+15:33:59 | INFO: Primitives created: 1
+15:33:59 | INFO: Extracting primitive: Knot
+15:33:59 | INFO: Primitives created: 1
+15:33:59 | INFO: Extracting primitive: Pendant
+15:33:59 | INFO: Primitives created: 1
+15:33:59 | INFO: Extracting primitive: Root
+15:33:59 | INFO: Primitives created: 1
+15:33:59 | INFO: Extracting primitive: Spire
+15:33:59 | INFO: Primitives created: 1
+15:33:59 | INFO: Extracting primitive: Spray
+15:33:59 | INFO: Primitives created: 1
+15:33:59 | INFO: Extracting primitive: Stem
+15:33:59 | INFO: Primitives created: 1
+15:33:59 | INFO: Extracting primitive: Tip
+15:33:59 | INFO: Primitives created: 1
+15:33:59 | INFO: Finished glTF 2.0 export in 0.016208171844482422 s
+
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:43:02)
+
+Blender quit

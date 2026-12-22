@@ -1,0 +1,19 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 4.1 Metal - 89.4 - Compatibility - Using Device: Apple - Apple M3
+
+/Users/marcelloverzino/Library/Application Support/Godot/app_userdata/Walk-DCnLsW
+Create 0
+baked 8111 cells 10 chunks
+center (0, 1) active 6 cells 6344 freed 0
+surface (131, 0, 11) -> (131.0, -0.5, 11.0)
+surface (133, 1, 11) -> (133.0, 1.5, 11.0)
+Landing 0
+center (0, -1) active 6 cells 6201 freed 1909
+old block released 1626735722709
+Court 0
+center (0, 1) active 6 cells 6344 freed 3675
+surface (131, 0, 11) -> (131.0, -0.5, 11.0)
+surface (133, 1, 11) -> (133.0, 1.5, 11.0)
+Return 0
+jobs 12 peak cells 8110 slices 374 us p95 1806 max 3013 stalls 0
+FIRST OK

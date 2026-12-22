@@ -1,0 +1,36 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 4.1 Metal - 89.4 - Compatibility - Using Device: Apple - Apple M3
+
+/Users/marcelloverzino/Library/Application Support/Godot/app_userdata/Sonnenhain-Strand-18032
+spawn (-5.0, -0.649896, 21.0) Die Bruchlandung
+E  ·  Hebe den scharfkantigen Stein vor dir auf.
+Start 0
+left sharp Die Bruchlandung
+Linksklick  ·  Schlage die braune Erde im Grasrand frei.
+Bank 0
+{ "position": (-5.0, -0.029896, 18.5), "normal": (0.0, 0.0, 1.0), "face_index": -1, "collider_id": 401747234039, "collider": @StaticBody3D@5686:<StaticBody3D#401747234039>, "shape": 0, "rid": RID(56590489097698) }
+Open 0
+going up
+0 (-5.0, -0.649164, 19.32) (0.0, 0.0, -4.8) wall false
+10 (-5.0, -0.350825, 18.80093) (0.0, 5.699999, 0.0) wall true
+20 (-5.0, -0.5508, 18.80094) (0.0, -2.4, 0.0) wall true
+30 (-5.0, -0.377475, 18.80094) (0.0, -0.8, 0.0) wall true
+40 (-5.0, -0.545832, 18.80093) (0.0, 6.233333, 0.0) wall true
+50 (-5.0, -0.475251, 18.80093) (0.0, -1.866667, 0.0) wall true
+60 (-5.0, -0.355251, 18.80093) (0.0, -0.266667, 0.0) wall true
+70 (-5.0, -0.64414, 18.80093) (0.0, -2.933333, 0.0) wall true
+80 (-5.0, -0.417473, 18.80093) (0.0, -1.333333, 0.0) wall true
+90 (-5.0, -0.351386, 18.80093) (0.0, 5.699999, 0.0) wall true
+100 (-5.0, -0.550807, 18.80094) (0.0, -2.4, 0.0) wall true
+110 (-5.0, -0.377473, 18.80094) (0.0, -0.8, 0.0) wall true
+120 (-5.0, -0.545831, 18.80093) (0.0, 6.233333, 0.0) wall true
+130 (-5.0, -0.475251, 18.80094) (0.0, -1.866667, 0.0) wall true
+140 (-5.0, -0.355251, 18.80093) (0.0, -0.266667, 0.0) wall true
+dock (-5.0, -0.649661, 18.80094) Die Bruchlandung
+W  ·  Lauf durch die Öffnung zum Wrack.
+Ship 0
+SCRIPT ERROR: Assertion failed.
+          at: run (res://probe.gd:63)
+          GDScript backtrace (most recent call first):
+              [0] run (res://probe.gd:63)
+              [1] snap (res://probe.gd:9)

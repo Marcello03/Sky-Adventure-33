@@ -1,0 +1,25 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 4.1 Metal - 89.4 - Compatibility - Using Device: Apple - Apple M3
+
+/Users/marcelloverzino/Library/Application Support/Godot/app_userdata/Sonnenhain-Keller-18103
+walk (0.0, 0.0, 12.0) (-0.021294, 1.350839, 11.77165) Im Burgkeller  ·  Eisenerz 0/1
+Folge dem Steinweg zur Burg. Vor dem Tor rechts zu den blauen Pilzen.
+walk (0.0, 0.0, -3.0) (0.000041, 1.350839, -3.028276) Im Burgkeller  ·  Eisenerz 0/1
+Suche den Torbogen mit der goldenen Raute rechts vor der Burg.
+walk (3.0, 0.0, -3.0) (3.039924, 1.350839, -2.999623) Im Burgkeller  ·  Eisenerz 0/1
+Suche den Torbogen mit der goldenen Raute rechts vor der Burg.
+Gate 0
+walk (7.0, 0.0, -3.0) (7.039934, 1.350839, -3.0) Im Burgkeller  ·  Eisenerz 0/1
+Linksklick halten  ·  Räume die Erde in der Mitte des Bogens weg.
+aim (9, 0, -3) { "position": (8.502733, 0.5, -3.0), "normal": (0.0, 1.0, 0.0), "face_index": -1, "collider_id": 1208731371735, "collider": @StaticBody3D@21719:<StaticBody3D#1208731371735>, "shape": 0, "rid": RID(194312910427267) }
+aim (9, -1, -3) { "position": (8.670116, -0.5, -3.0), "normal": (0.0, 1.0, 0.0), "face_index": -1, "collider_id": 1208681040084, "collider": @StaticBody3D@21718:<StaticBody3D#1208681040084>, "shape": 0, "rid": RID(194304320492674) }
+Steps 0
+walk (12.0, 0.0, -3.0) (12.00244, -3.649898, -3.0) Im Burgkeller  ·  Eisenerz 0/1
+Folge den leuchtenden Pilzen die Treppe hinab.
+Cave 0
+walk (16.0, 0.0, -3.0) (16.00249, -6.649683, -3.0) Im Burgkeller  ·  Eisenerz 0/1
+Baue eine silberne Eisenader am Fuss der Treppe ab.
+Vein 0
+aim (19, -6, -3) { "position": (18.5, -6.004951, -3.0), "normal": (-1.0, 0.0, 0.0), "face_index": -1, "collider_id": 1208983029990, "collider": @StaticBody3D@21724:<StaticBody3D#1208983029990>, "shape": 0, "rid": RID(194355860100232) }
+Ore 0
+MINE PASS

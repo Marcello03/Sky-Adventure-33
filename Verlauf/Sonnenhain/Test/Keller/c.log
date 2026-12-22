@@ -1,0 +1,41 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 4.1 Metal - 89.4 - Compatibility - Using Device: Apple - Apple M3
+
+/Users/marcelloverzino/Library/Application Support/Godot/app_userdata/Sonnenhain-Keller-18102
+walk (0.0, 0.0, 12.0) (-0.021294, 1.350839, 11.77165) Im Burgkeller  ·  Eisenerz 0/1
+Folge dem Steinweg zur Burg. Vor dem Tor rechts zu den blauen Pilzen.
+walk (0.0, 0.0, -3.0) (0.000041, 1.350839, -3.028276) Im Burgkeller  ·  Eisenerz 0/1
+Suche den Torbogen mit der goldenen Raute rechts vor der Burg.
+walk (3.0, 0.0, -3.0) (2.197703, 1.349936, -3.007562) Im Burgkeller  ·  Eisenerz 0/1
+Suche den Torbogen mit der goldenen Raute rechts vor der Burg.
+Gate 0
+walk (7.0, 0.0, -3.0) (2.197703, 1.349699, -3.007562) Im Burgkeller  ·  Eisenerz 0/1
+Suche den Torbogen mit der goldenen Raute rechts vor der Burg.
+aim (9, 0, -3) { "position": (3.5, 1.592601, -3.006114), "normal": (-1.0, 0.0, 0.0), "face_index": -1, "collider_id": 545460874857, "collider": @StaticBody3D@8541:<StaticBody3D#545460874857>, "shape": 0, "rid": RID(81114752360713) }
+SCRIPT ERROR: Assertion failed.
+          at: mine (res://probe.gd:84)
+          GDScript backtrace (most recent call first):
+              [0] mine (res://probe.gd:84)
+aim (9, -1, -3) { "position": (3.27358, 1.5, -3.006366), "normal": (0.0, 1.0, 0.0), "face_index": -1, "collider_id": 528499108470, "collider": @StaticBody3D@8204:<StaticBody3D#528499108470>, "shape": 0, "rid": RID(78219944402872) }
+SCRIPT ERROR: Assertion failed.
+          at: mine (res://probe.gd:84)
+          GDScript backtrace (most recent call first):
+              [0] mine (res://probe.gd:84)
+Steps 0
+walk (12.0, 0.0, -3.0) (4.197707, 1.349345, -3.006016) Im Burgkeller  ·  Eisenerz 0/1
+Suche den Torbogen mit der goldenen Raute rechts vor der Burg.
+Cave 0
+walk (16.0, 0.0, -3.0) (4.197707, 1.350175, -3.006016) Im Burgkeller  ·  Eisenerz 0/1
+Suche den Torbogen mit der goldenen Raute rechts vor der Burg.
+Vein 0
+aim (19, -6, -3) { "position": (4.5, 1.807407, -3.005893), "normal": (-1.0, 0.0, 0.0), "face_index": -1, "collider_id": 562523304546, "collider": @StaticBody3D@8880:<StaticBody3D#562523304546>, "shape": 0, "rid": RID(84026740187740) }
+SCRIPT ERROR: Assertion failed.
+          at: mine (res://probe.gd:84)
+          GDScript backtrace (most recent call first):
+              [0] mine (res://probe.gd:84)
+Ore 0
+SCRIPT ERROR: Assertion failed.
+          at: run (res://probe.gd:58)
+          GDScript backtrace (most recent call first):
+              [0] run (res://probe.gd:58)
+              [1] snap (res://probe.gd:9)

@@ -1,0 +1,33 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 4.1 Metal - 89.4 - Compatibility - Using Device: Apple - Apple M3
+
+/Users/marcelloverzino/Library/Application Support/Realms-1Cmlwd
+Create 0
+[](5.0, 1.350184, 5.28)hand1
+Collected wood
+[](5.0, 1.36, 5.28)hand1
+Collected wood
+[](3.0, 1.350104, 0.800803)hand1
+Collected stone
+[](2.3, 1.350184, 2.0)hand2
+Collected stone
+[](14.0, -6.649816, -9.199197)hand1
+Collected fragment
+[](15.0, -6.649816, -9.199197)hand2
+Collected fragment
+[](16.0, -6.649816, -9.199197)hand3
+Collected fragment
+Ready 0
+Seed 498743280
+Stollen (132.0, 8.0) (132.0, 1.350275, 8.084014) HP 8 enemies [15, 5, 5, 5, 5, 5]
+Stollen (123.0, 8.0) (123.0923, 1.350275, 8.000862) HP 8 enemies [15, 5, 5, 5, 5, 5]
+Stollen (123.0, -10.0) (123.0003, 1.350275, -9.950884) HP 8 enemies [15, 5, 5, 5, 5, 5]
+Stollen (132.0, -10.0) (130.4801, 1.350275, -9.991697) HP 7 enemies [0, 5, 5, 0, 0, 5]
+Stollen (127.0, -13.0) (130.4286, 1.350275, -10.03617) HP 7 enemies [0, 5, 5, 0, 0, 5]
+Stollen (137.0, -13.0) (130.4906, 1.350275, -10.06412) HP 7 enemies [0, 5, 5, 0, 0, 5]
+RESULT Stollen 793 7
+PROVISION OK
+Warning 0
+Return 0
+HOME 1 2
+RELOAD OK

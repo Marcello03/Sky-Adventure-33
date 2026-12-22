@@ -1,0 +1,36 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 4.1 Metal - 89.4 - Compatibility - Using Device: Apple - Apple M3
+
+/Users/marcelloverzino/Library/Application Support/Godot/app_userdata/Sonnenhain-Ernte-27204
+SCRIPT ERROR: Parse Error: Could not resolve super class inheritance from "res://survival.gd".
+          at: GDScript::reload (res://campaign.gd:1)
+          GDScript backtrace (most recent call first):
+              [0] run (res://probe.gd:13)
+ERROR: Failed to load script "res://campaign.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+   GDScript backtrace (most recent call first):
+       [0] run (res://probe.gd:13)
+Human 0
+Walk0 0
+Walk1 0
+Walk2 0
+Walk3 0
+Back 0
+Braid 0
+Crest 0
+Race1 0
+Race2 0
+Race3 0
+Race0 0
+SCRIPT ERROR: Invalid assignment of property or key 'save_path' with value of type 'String' on a base object of type 'Node3D'.
+          at: _open (res://menu.gd:198)
+          GDScript backtrace (most recent call first):
+              [0] _open (res://menu.gd:198)
+              [1] run (res://probe.gd:45)
+              [2] snap (res://probe.gd:9)
+SCRIPT ERROR: Invalid access to property or key 'blocks' on a base object of type 'CanvasLayer'.
+          at: run (res://probe.gd:53)
+          GDScript backtrace (most recent call first):
+              [0] run (res://probe.gd:53)
+WARNING: 1 ObjectDB instance was leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

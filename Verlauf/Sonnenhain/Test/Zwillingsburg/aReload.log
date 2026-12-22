@@ -1,0 +1,27 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 4.1 Metal - 89.4 - Compatibility - Using Device: Apple - Apple M3
+
+/Users/marcelloverzino/Library/Application Support/Godot/app_userdata/Sonnenhain-Burg-19210
+walk (0.0, 0.0, -23.0) (-0.003621, -6.649161, -22.99758) Erster Waldschlüssel
+Esc für Handwerk  ·  Aus 1 Holz werden 4 Bretter.
+walk (-4.0, 0.0, -23.0) (-4.003627, -6.649161, -23.0) Erster Waldschlüssel
+Esc für Handwerk  ·  Aus 1 Holz werden 4 Bretter.
+walk (3.0, 0.0, -23.0) (3.036376, -6.649158, -23.0) Erster Waldschlüssel
+Esc für Handwerk  ·  Aus 1 Holz werden 4 Bretter.
+walk (3.0, 0.0, -18.0) (3.013097, -6.649895, -19.80009) Erster Waldschlüssel
+Esc für Handwerk  ·  Aus 1 Holz werden 4 Bretter.
+walk (3.0, 0.0, -15.0) (2.979177, -1.015247, -14.94801) Erster Waldschlüssel
+Esc für Handwerk  ·  Aus 1 Holz werden 4 Bretter.
+return (2.979177, -1.015247, -14.94801)
+aim (3, 0, -14) { "position": (2.989018, 0.319317, -14.5), "normal": (0.0, 0.0, -1.0), "face_index": -1, "collider_id": 1185360708751, "collider": @StaticBody3D@21383:<StaticBody3D#1185360708751>, "shape": 0, "rid": RID(188050848109422) }
+SCRIPT ERROR: Assertion failed.
+          at: mine (res://probe.gd:155)
+          GDScript backtrace (most recent call first):
+              [0] mine (res://probe.gd:155)
+walk (3.0, 0.0, -9.0) (3.055842, -0.645253, -14.80094) Erster Waldschlüssel
+Esc für Handwerk  ·  Aus 1 Holz werden 4 Bretter.
+SCRIPT ERROR: Assertion failed.
+          at: run (res://probe.gd:50)
+          GDScript backtrace (most recent call first):
+              [0] run (res://probe.gd:50)
+              [1] walk (res://probe.gd:144)

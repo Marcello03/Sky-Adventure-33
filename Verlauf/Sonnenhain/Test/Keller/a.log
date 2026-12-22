@@ -1,0 +1,23 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 4.1 Metal - 89.4 - Compatibility - Using Device: Apple - Apple M3
+
+/Users/marcelloverzino/Library/Application Support/Godot/app_userdata/Sonnenhain-Keller-18101
+SCRIPT ERROR: Parse Error: Cannot infer the type of "found" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://campaign.gd:251)
+          GDScript backtrace (most recent call first):
+              [0] run (res://probe.gd:13)
+ERROR: Failed to load script "res://campaign.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+   GDScript backtrace (most recent call first):
+       [0] run (res://probe.gd:13)
+SCRIPT ERROR: Invalid assignment of property or key 'save_path' with value of type 'String' on a base object of type 'Node3D'.
+          at: _open (res://menu.gd:187)
+          GDScript backtrace (most recent call first):
+              [0] _open (res://menu.gd:187)
+              [1] run (res://probe.gd:21)
+SCRIPT ERROR: Invalid assignment of property or key 'shore_start' with value of type 'bool' on a base object of type 'CanvasLayer'.
+          at: run (res://probe.gd:34)
+          GDScript backtrace (most recent call first):
+              [0] run (res://probe.gd:34)
+WARNING: 1 ObjectDB instance was leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)

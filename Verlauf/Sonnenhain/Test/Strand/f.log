@@ -1,0 +1,27 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 4.1 Metal - 89.4 - Compatibility - Using Device: Apple - Apple M3
+
+/Users/marcelloverzino/Library/Application Support/Godot/app_userdata/Sonnenhain-Strand-18036
+spawn (-5.0, -0.649896, 21.0) Die Bruchlandung
+E  ·  Hebe den scharfkantigen Stein vor dir auf.
+Start 0
+left sharp Die Bruchlandung
+Blick hoch zum Grasrand  ·  Erde mit Linksklick lösen.
+Bank 0
+{ "position": (-5.0, -0.029896, 18.5), "normal": (0.0, 0.0, 1.0), "face_index": -1, "collider_id": 401764011252, "collider": @StaticBody3D@5686:<StaticBody3D#401764011252>, "shape": 0, "rid": RID(56590489097698) }
+Open 0
+going up
+0 (-5.0, -0.649164, 19.32) (0.0, 0.0, -4.8) wall false
+10 (-5.0, -0.350825, 18.80093) (0.0, 5.699999, 0.0) wall true
+20 (-5.0, 0.355293, 18.58756) (0.0, 3.033331, -4.8) wall false
+30 (-5.0, 0.616404, 17.80094) (0.0, 0.366665, 0.0) wall true
+40 (-5.0, 0.43307, 17.80093) (0.0, -2.300002, 0.0) wall true
+50 (-5.0, 1.056759, 17.80094) (0.0, 4.366665, 0.0) wall true
+60 (-5.0, 1.540695, 17.18837) (0.0, 1.699998, -4.8) wall false
+70 (-5.0, 1.579584, 16.38837) (0.0, -0.966668, -4.8) wall false
+80 (-5.0, 1.350837, 15.58837) (0.0, 0.0, -4.8) wall false
+dock (-5.0, 1.350839, 14.78835) Die Bruchlandung
+E  ·  Untersuche das beschädigte Luftschiff.
+Ship 0
+Repair 0
+WALK PASS

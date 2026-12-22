@@ -1,0 +1,7 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 4.1 Metal - 89.4 - Compatibility - Using Device: Apple - Apple M3
+
+TEST Kontrolle gl_compatibility (1152, 720) 16468
+RUN 1 mean=18.99 p95=28.00 p99=30.04
+RUN 2 mean=19.11 p95=27.93 p99=30.68
+RUN 3 mean=18.66 p95=27.97 p99=30.01
