@@ -161,3 +161,7 @@ Neue Startinsel und Rundweg durch den Keller umgesetzt. Als Nächstes den Weg vo
 
 ## Teamstart
 Lokale Teamkopie vorbereitet. Nächster Schritt ist die private Veröffentlichung über GitHub Desktop. Danach zweiten Klon einrichten und getrennte Musteraufgaben für Baum und Steinspitzhacke abstimmen. Die Portalrunde bleibt offen.
+
+## Sky-Adventure-33 · Hauptversion
+
+[Spiel/project.godot](Spiel/project.godot) ist der gemeinsame Stand. Der Mac-Starter öffnet ihn ohne verschachtelten Klon. Gras V42, Stamm V17 und Fackel V22 samt Quellen sind integriert. Godot 4.7.2, Apple M3, isoliertes Profil. Menü, neue Insel, 341 Stammsegmente, 24 Feuerphasen, Handfackel, platzierte Fackel und Speichern geprüft. Windows und bestehende Spielstände ungeprüft. [Anleitung und Bild](README.md).

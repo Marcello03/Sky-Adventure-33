@@ -395,3 +395,7 @@ Godot 4.7.2, isolierte Welt Burg-19211. b.log und bReload.log prüfen Start, Spi
 ## Teamvorbereitung
 Separates lokales Repository Sky-Adventure auf main mit unveränderten Ressourcenpfaden, Produktion, Quelle und Referenzanalysen. Die Teamkopie nutzt in project.godot den Profilnamen Sonnenhain-Team, damit frühere Spielstände separat bleiben. Das Ursprungsprojekt bleibt als Rückweg erhalten. README.md, TEAM.md, VISION.md, ARCHITEKTUR.md, QUALITAETSSTANDARD.md und AGENTS.md regeln den Einstieg, .gitignore und .gitattributes den Dateiumgang. Keine Veröffentlichung.
 Frischer Git-Klon mit Godot 4.7.2 unter macOS headless importiert. Nach blockiertem Sandbox-Schreibzugriff und Korrektur des Testskripts für den Ladebildschirm war der Menütest mit isoliertem Profil Probe-skyteam.dwwWiY erfolgreich. Neue Welt und Neustart je 21’533 Blöcke. Keine Sichtprüfung, keine Windows-Prüfung und kein Abgleich über GitHub.
+
+## Sky-Adventure-33 · Hauptversion
+
+[Spiel/project.godot](Spiel/project.godot) ist der gemeinsame Stand. Der Mac-Starter öffnet ihn ohne verschachtelten Klon. Gras V42, Stamm V17 und Fackel V22 samt Quellen sind integriert. Godot 4.7.2, Apple M3, isoliertes Profil. Menü, neue Insel, 341 Stammsegmente, 24 Feuerphasen, Handfackel, platzierte Fackel und Speichern geprüft. Windows und bestehende Spielstände ungeprüft. [Anleitung und Bild](README.md).
