@@ -1,0 +1,21 @@
+extends SceneTree
+func _initialize():
+	var art=preload("res://waldrinde.gd")
+	var last=[]
+	for pair in [["Foot",1],["Collar",4],["Stem",7],["Stem",2]]:
+		var arr=art.section(pair[0],pair[1]).surface_get_arrays(0)
+		var top=[]
+		var bottom=[]
+		for i in arr[0].size():
+			var p=arr[0][i]
+			if arr[4][i].y>=.5:continue
+			if p.y>.499:top.append(Vector2(p.x,p.z))
+			if p.y<-.499:bottom.append(Vector2(p.x,p.z))
+		var worst=0.
+		for b in last:
+			var best=1.
+			for t in bottom:best=minf(best,b.distance_to(t))
+			worst=maxf(worst,best)
+		print(pair,top.size()," ",bottom.size()," gap ",worst)
+		last=top
+	quit()

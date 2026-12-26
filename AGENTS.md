@@ -18,6 +18,8 @@ Aktueller Freigabestand steht im letzten Eintrag des Entwicklungsprotokolls. Neu
 
 ## Gestaltung und Referenzen
 
+Vor neuen Items, Blöcken und Materialänderungen die [visuellen Stilreferenzen](STILREFERENZEN.md) öffnen. Passende Spielbilder und Quelldateien vergleichen. Freigegebene Merkmale erhalten und neue Abnahmen dort mit Bild und Versionsstand ergänzen.
+
 Bei Grafik, Oberfläche, Weltaufbau und Spielmechaniken [Gestaltungsleitfaden](GESTALTUNG.md) heranziehen. Passende Referenzen selbst online ergänzen, Spielansichten von Werbung und Alpha-Versionen unterscheiden. Beobachtung, eigene Entscheidung und Test getrennt dokumentieren. Vorhandene Bilder müssen nicht erneut vom Nutzer angefordert werden.
 
 ## Gestaltungsentscheidungen

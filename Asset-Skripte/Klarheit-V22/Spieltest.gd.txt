@@ -1,0 +1,108 @@
+extends SceneTree
+func _initialize(): run.call_deferred()
+func run():
+	if not OS.get_user_data_dir().ends_with("Rinde18_33"): quit(2);return
+	var menu=load("res://menu.tscn").instantiate()
+	root.add_child(menu)
+	await process_frame
+	print("SCREEN ",root.size," buffer ",root.get_texture().get_size()," scale ",DisplayServer.screen_get_scale()," 3d ",root.scaling_3d_scale," MSAA ",root.msaa_3d)
+	for entry in ProjectSettings.get_property_list():
+		if "anisotropic" in entry.name or "hidpi" in entry.name or "mipmap_bias" in entry.name:print(entry.name," ",ProjectSettings.get_setting(entry.name))
+	var slot=1
+	while FileAccess.file_exists(menu._path(slot)):slot+=1
+	menu._create(slot)
+	var start=Time.get_ticks_msec()
+	menu._open(slot,true)
+	print("Built ",Time.get_ticks_msec()-start)
+	await process_frame
+	var game
+	for c in menu.get_children():
+		if c.has_method("_gain"):game=c
+	print("start ",Time.get_ticks_msec()-start," blocks ",game.blocks.size())
+	var hidden=0
+	for c in game.blocks:
+		if game.blocks[c] is StaticBody3D:continue
+		hidden+=1
+		for side in game.SIDES:assert(game._occludes_face(c+side))
+	print("HIDDEN ",hidden," ACTIVE ",game.blocks.size()-hidden)
+	game.player.set_physics_process(false)
+	game.set_physics_process(false)
+	await create_timer(1.1).timeout
+	game.camera.global_position=Vector3(14.2,2.4,14.1)
+	game.camera.look_at(Vector3(12,1.85,12))
+	await process_frame
+	await RenderingServer.frame_post_draw
+	root.get_texture().get_image().save_png("/private/tmp/Rinde18_33/hd/NeuSpiel.png")
+	for child in game.find_children("*","CanvasLayer",true,false):
+		if child.name!="Klarheit":child.hide()
+	for child in game.camera.find_children("*","MeshInstance3D",true,false):child.hide()
+	var tag="Neu22"
+	var base=Vector3i(0,18,0)
+	var terrain={}
+	for x in range(-5,6):
+		for z in range(-5,6):terrain[base+Vector3i(x,0,z)]=1
+	for y in range(1,11):
+		var p=base+Vector3i.UP*y
+		terrain[p]=4
+		game.tree_shapes[p]=0
+	game.HAIN.grow(terrain,game.tree_shapes,base,10,game.tree_supports)
+	for c in terrain:game._add_block(c,terrain[c])
+	for c in terrain:game._refresh_block(c)
+	for key in ["Fuss","Baum","Nah","Front"]:
+		var centre=Vector3(base)+Vector3.UP*{"Nah":1.97,"Front":1.63,"Schraeg":1.65,"Oben":1.0,"Fuss":1.73,"Baum":5.7,"Krone":8.6,"Stamm":2.4}[key]
+		var pos={"Nah":Vector3(.17,0,1.13),"Front":Vector3(0,.27,2.5),"Schraeg":Vector3(1.88,.45,1.88),"Oben":Vector3(.01,2.0,.07),"Fuss":Vector3(.8,.45,2.6),"Baum":Vector3(3,1,9),"Krone":Vector3(3,3,5),"Stamm":Vector3(-.8,0,1.9)}[key]
+		if key=="Oben":
+			for c in terrain:
+				if c.y>base.y+1:game.blocks[c].hide()
+		game.camera.global_position=centre+pos
+		game.camera.look_at(centre)
+		await process_frame
+		await RenderingServer.frame_post_draw
+		root.get_texture().get_image().save_png("/private/tmp/Rinde18_33/hd/"+tag+key+".png")
+	game.camera.global_position=Vector3(14.2,2.4,14.1)
+	game.camera.look_at(Vector3(12,1.85,12))
+	await process_frame
+	await RenderingServer.frame_post_draw
+	root.get_texture().get_image().save_png("/private/tmp/Rinde18_33/hd/NeuInsel.png")
+	var best=INF
+	var cell
+	for c in game.tree_shapes:
+		if game.blocks.get(c) is StaticBody3D and game.blocks[c].get_meta("timber","")=="Foot":
+			var dist=Vector3(c).distance_squared_to(Vector3(12,1,12))
+			if dist<best:
+				best=dist
+				cell=c
+	assert(cell!=null)
+	var stem=game.blocks[cell]
+	var target=Vector3(cell)
+	print("TREE ",cell," ",stem.get_meta("tree_bounds"))
+	for i in range(5):
+		game.camera.global_position=target+Vector3(.35+i*.12,.1,2.35)
+		game.camera.look_at(target)
+		if i>0:
+			game._apply_impact({"collider":stem,"position":target+Vector3.BACK*.37,"normal":Vector3.BACK},"sharp")
+			assert(game.blocks.has(cell)==(i<4))
+		await create_timer(.23).timeout
+		await RenderingServer.frame_post_draw
+		root.get_texture().get_image().save_png("/private/tmp/Rinde18_33/hd/Baum%d.png"%i)
+	var a=Vector3i(-4,1,8)
+	var b=Vector3i(-6,1,8)
+	assert(not game.blocks.has(a) and not game.blocks.has(b))
+	game._add_block(a,4)
+	game._add_block(b,4)
+	game.blocks[b].set_meta("placed",true)
+	var stump=cell+Vector3i.UP
+	for j in range(2):
+		game._apply_impact({"collider":game.blocks[stump],"position":Vector3(stump)+Vector3.BACK*.37,"normal":Vector3.BACK},"stone_axe")
+		assert(game.blocks.has(stump)==(j==0))
+	game._save_island()
+	menu._return_to_menu(game)
+	await process_frame
+	menu._open(slot,false)
+	await process_frame
+	for c in menu.get_children():
+		if c.has_method("_gain"):game=c
+	assert(is_instance_valid(game) and not game.blocks.has(cell))
+	assert(not game.blocks.has(a) and game.blocks.has(b) and not game.blocks.has(stump))
+	print("PASS")
+	quit()

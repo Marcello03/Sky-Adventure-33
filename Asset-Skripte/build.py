@@ -7,12 +7,8 @@ out.mkdir(parents=True,exist_ok=True)
 def source(key):
     s=next(asset_root.glob('Sonnenhain_'+key+'*.py')).read_text()
     return '\n'.join('OUT=out' if 'Path.home()' in l else l for l in s.splitlines())
-# Sample the same radial field at gameplay resolution. Keep the cut faces.
-s=source('Stammblock').split('from mathutils import Quaternion')[0]
-s=s.replace('U=40; L=96','U=10; L=30').replace('range(1,101)','range(1,23)').replace('1-k/101','1-k/23')
-exec(s,globals())
-for vertex in body.data.vertices: vertex.co.z-=.5
-bpy.ops.export_scene.gltf(filepath=str(out/'stamm.glb'),use_selection=True,use_active_scene=True,export_vertex_color='ACTIVE')
+import runpy
+runpy.run_path(str(asset_root/'rinde.py'))['bake'](asset_root,out)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 exec(source('Fackel').split('# Export only')[0],globals())
 # Keep the 24 held poses. Each becomes one shared MultiMesh in Godot.

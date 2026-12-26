@@ -211,6 +211,19 @@ func _store_extra(data: ConfigFile) -> void:
 
 var loaded_position: Variant
 
+func _clear_old_roots(layout:Dictionary) -> void:
+	# Legacy saves stored one additional wood cell per root. Only remove
+	# unplaced timber next to natural feet, before rebuilding terrain faces.
+	for foot:Vector3i in tree_supports:
+		if not is_same(tree_shapes.get(foot),0) or is_same(tree_shapes.get(foot-Vector3i.UP),0):continue
+		for direction:Vector3i in HAIN.DIR:
+			var cell:=foot+direction
+			if layout.has(cell) or layout.get(cell-Vector3i.UP)!=1:continue
+			var old:=blocks.get(cell) as StaticBody3D
+			if old and not tree_shapes.has(cell) and old.get_meta("kind")==4 and not old.get_meta("placed",false):
+				blocks.erase(cell)
+				old.free()
+
 func _read_extra(data: ConfigFile) -> void:
 	twin_layout=data.get_value("survival","twin_layout",false)
 	beach_layout=data.get_value("survival","beach_layout",false)
@@ -229,8 +242,8 @@ func _read_extra(data: ConfigFile) -> void:
 	sharp_picked = data.get_value("survival", "sharp_picked", [])
 	energy = clampf(data.get_value("survival", "energy", STAMINA_MAX), 0.0, STAMINA_MAX)
 	if tree_shapes.is_empty():
-		if twin_layout:TWIN.generate(tree_shapes,tree_supports)
-		else:STARTER.generate(tree_shapes,expanded_home,tree_supports,beach_layout)
+		var layout := TWIN.generate(tree_shapes,tree_supports) if twin_layout else STARTER.generate(tree_shapes,expanded_home,tree_supports,beach_layout)
+		if expanded_home:_clear_old_roots(layout)
 	var cuts:Variant=data.get_value("survival","cut_wood",{})
 	if cuts is Dictionary:
 		for c in cuts:
@@ -1770,7 +1783,7 @@ func _chop_tree(block:StaticBody3D, cell:Vector3i, tool:String, hit:Dictionary):
 	mine_bar.visible=damage<strength
 	var contact:Vector3=hit.position
 	var part:String=block.get_meta("timber")
-	if part not in ["Root","Bough"] and absf(hit.normal.y)<.5:
+	if part!="Bough" and absf(hit.normal.y)<.5:
 		var radial:=Vector3(contact.x-cell.x,0,contact.z-cell.z).normalized()
 		var inset:=float(cut_wood.get(cell,0))/strength
 		contact=Vector3(cell)+radial*float(block.get_node("Visual").mesh.get_aabb().size.x)*.5*(1.-inset)
@@ -2249,7 +2262,7 @@ func _scatter_planks(cell:Vector3i,amount:int) -> void:
 		if p.y< -12 or stations.has(p+Vector3i.UP):continue
 		var support:Object=blocks[p]
 		if support.get_meta("kind")==5:continue
-		var at:=Vector3(p)+Vector3.UP*(-.04 if support.get_meta("timber","")=="Root" else .5)
+		var at:=Vector3(p)+Vector3.UP*.5
 		spots.append(at)
 		if spots.size()>=mini(amount,4):break
 	if spots.is_empty():

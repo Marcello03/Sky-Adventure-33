@@ -1,0 +1,41 @@
+extends SceneTree
+func _initialize(): run.call_deferred()
+func run():
+	if not OS.get_user_data_dir().ends_with("Rinde18_33"): quit(2);return
+	var menu=load("res://menu.tscn").instantiate()
+	root.add_child(menu)
+	await process_frame
+	print("SCREEN ",root.size," buffer ",root.get_texture().get_size()," scale ",DisplayServer.screen_get_scale()," 3d ",root.scaling_3d_scale," MSAA ",root.msaa_3d)
+	for entry in ProjectSettings.get_property_list():
+		if "anisotropic" in entry.name or "hidpi" in entry.name or "mipmap_bias" in entry.name:print(entry.name," ",ProjectSettings.get_setting(entry.name))
+	var slot=1
+	while FileAccess.file_exists(menu._path(slot)):slot+=1
+	menu._create(slot)
+	var start=Time.get_ticks_msec()
+	menu._open(slot,true)
+	print("Built ",Time.get_ticks_msec()-start)
+	await process_frame
+	var game
+	for c in menu.get_children():
+		if c.has_method("_gain"):game=c
+	print("start ",Time.get_ticks_msec()-start," blocks ",game.blocks.size())
+	var hidden=0
+	for c in game.blocks:
+		if game.blocks[c] is StaticBody3D:continue
+		hidden+=1
+		for side in game.SIDES:assert(game._occludes_face(c+side))
+	print("HIDDEN ",hidden," ACTIVE ",game.blocks.size()-hidden)
+	game.player.set_physics_process(false)
+	game.set_physics_process(false)
+	await create_timer(1.1).timeout
+	var origin=Vector3(14.2,2.4,14.1)
+	var target=Vector3(12,1.85,12)
+	for i in range(61):
+		game.camera.global_position=origin+Vector3(-.019*i,0,.009*i)
+		game.camera.look_at(target)
+		await process_frame
+		await RenderingServer.frame_post_draw
+		if i in [0,20,29,30,31,40,60]:
+			root.get_texture().get_image().save_png("/private/tmp/Rinde18_33/hd/Fahrt%d.png"%i)
+	print("FAHRT PASS")
+	quit()

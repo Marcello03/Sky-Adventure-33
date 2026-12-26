@@ -1,22 +1,6 @@
 extends RefCounted
 
-const LIBRARY=preload("res://hain.glb")
-const PAINT=preload("res://hain.gdshader")
 const DIR=[Vector3i.RIGHT, Vector3i.BACK, Vector3i.LEFT, Vector3i.FORWARD]
-static var parts:Dictionary={}
-
-static func load_parts():
-	var lib=LIBRARY.instantiate()
-	for node in lib.find_children("*","MeshInstance3D",true,false):
-		var mat=ShaderMaterial.new()
-		mat.shader=PAINT
-		mat.set_shader_parameter("leaves",String(node.name) in ["Bud","Spray","Pendant"])
-		var model:Mesh=node.mesh
-		model.surface_set_material(0,mat)
-		parts[String(node.name)]=model
-	lib.free()
-	assert(parts.size()==22)
-
 static func grow(terrain:Dictionary,shapes:Dictionary,base:Vector3i,height:int,supports:Dictionary):
 	# Record the original support, including hanging leaves below their branch.
 	for y in range(1,height+1):
@@ -54,15 +38,10 @@ static func grow(terrain:Dictionary,shapes:Dictionary,base:Vector3i,height:int,s
 			terrain[side]=5
 			supports[side]=top-Vector3i.UP
 			shapes[side]="H"+str(k)
-	for i in range(4):
-		var root=base+Vector3i.UP+DIR[i]
-		if not terrain.has(root) and terrain.get(root-Vector3i.UP)==1:
-			terrain[root]=4
-			supports[root]=base+Vector3i.UP
-			shapes[root]=i+5
+
+const ART=preload("res://waldrinde.gd")
 
 static func dress(v:MeshInstance3D,cell:Vector3i,shapes:Dictionary):
-	if parts.is_empty():load_parts()
 	var code=shapes[cell]
 	var n=posmod(cell.x*7+cell.z*11+cell.y*17,13)
 	var part="Stem"
@@ -71,7 +50,7 @@ static func dress(v:MeshInstance3D,cell:Vector3i,shapes:Dictionary):
 		var axis=int(code.substr(1))
 		part="Bud" if axis==4 else ("Pendant" if n%2==0 else "Spray")
 		v.rotation=Vector3(.055*(n%5-2),-axis*PI*.5+.048*(n-6),.04*(n%4-2))
-		v.scale=Vector3(1.10,1.05,1.08)*(1.+.036*(n-6))
+		v.scale=Vector3(1.13,1.08,1.11)*(1.+.025*(n-6))
 		if axis!=4:
 			var d:Vector3i=DIR[axis]
 			if shapes.get(cell-Vector3i.UP) is int:
@@ -86,61 +65,64 @@ static func dress(v:MeshInstance3D,cell:Vector3i,shapes:Dictionary):
 			v.scale=Vector3(1.36,1.23,1.36)
 			v.position.y=-.13
 	elif code!=0:
-		part="Root" if code>=5 else "Bough"
+		part="Bough"
 		v.rotation.y=-float((code-1)%4)*PI*.5
 	else:
 		var up=0
 		while is_same(shapes.get(cell+Vector3i.UP*(up+1)),0):up+=1
 		if not is_same(shapes.get(cell-Vector3i.UP),0):part="Foot"
+		elif not is_same(shapes.get(cell-Vector3i.UP*2),0):part="Collar"
 		elif up<3:part="Tip"
 		elif up==3:part="Spire"
 		elif n%4==0:part="Knot"
-	v.mesh=parts[part]
+	if code is String:
+		v.mesh=ART.greenery(false,n%3+(3 if part=="Pendant" else 0))
+	elif part=="Bough":
+		v.mesh=ART.section(part,n%3)
 	if is_same(code,0):
-		v.mesh=preload("res://atelier.gd").trunk()
-		var width:float={"Foot":1.29,"Stem":1.1,"Knot":1.1,"Tip":.79,"Spire":.97}[part]
-		v.scale=Vector3(width,1,width)
+		v.mesh=ART.section("Stem" if part=="Knot" else part,posmod(cell.x*5+cell.z*3+cell.y*3,8))
+	if part=="Foot" and not v.has_node("Laub"):
+		var extra=MeshInstance3D.new()
+		extra.name="Laub"
+		extra.mesh=ART.greenery(true)
+		extra.rotation.y=posmod(cell.x+cell.z,5)*TAU/5.
+		v.add_child(extra)
 	if code is int:
 		var body=v.get_parent() as StaticBody3D
 		body.set_meta("timber",part)
 		var hitbox=body.get_node("Bounds") as CollisionShape3D
 		if not body.has_meta("tree_bounds"):
 			var box=BoxShape3D.new()
-			var width=.84 if part in ["Stem","Knot","Spire"] else (.60 if part=="Tip" else 1.)
+			var width:float=ART.WIDTH.get(part,.70)
 			box.size=Vector3(width,1,width)
-			if part in ["Root","Bough"]:
-				var root=part=="Root"
-				box.size=Vector3(.95,.46 if root else .42,.43)
+			if part=="Bough":
+				box.size=Vector3(1.13,.41,.36)
 				hitbox.rotation.y=v.rotation.y
-				hitbox.position.y=-.27 if root else .06
-			if part=="Root":
-				# Ridge follows the grain. Both flanks are below the walking slope limit.
-				var ridge=ConvexPolygonShape3D.new()
+				hitbox.position=Vector3(-.075,.13,0).rotated(Vector3.UP,v.rotation.y)
+			if part in ["Foot","Collar"]:
+				var foot=ConvexPolygonShape3D.new()
 				var points=PackedVector3Array()
-				for x in [-.475,-.29,.22]:
-					var h=.33 if x<-.3 else (.27 if x<0 else .105)
-					for z in [-.38,.38]:
-						points.append(Vector3(x,-.19,z))
-						points.append(Vector3(x,h-.19,z*.12))
-				ridge.points=points
-				hitbox.shape=ridge
-				hitbox.position.y=-.335
-				body.set_meta("tree_bounds",Vector3(.695,.33,.44))
-			else:
-				hitbox.shape=box
-				body.set_meta("tree_bounds",box.size)
+				for i in range(4):
+					for h in [0.,1.]:
+						var level=h+(1. if part=="Collar" else 0.)
+						var reach=lerpf(.66,.34,level*.5)
+						for edge in [-1.,1.]:
+							points.append(Vector3(reach,h-.5,edge*(.18-.03*level)).rotated(Vector3.UP,i*PI*.5))
+				foot.points=points
+				hitbox.shape=foot
+			else:hitbox.shape=box
+			body.set_meta("tree_bounds",box.size)
 
-const RESISTANCE={"Foot":12,"Stem":12,"Knot":12,"Spire":12,"Tip":12,"Root":12,"Bough":12}
+const RESISTANCE={"Foot":12,"Collar":12,"Stem":12,"Knot":12,"Spire":12,"Tip":12,"Bough":12}
 
 static func cut(body:StaticBody3D, damage:int):
 	var part:String=body.get_meta("timber")
+	if part=="Bough":return
 	var ratio=float(damage)/RESISTANCE[part]
 	var v:MeshInstance3D=body.get_node("Visual")
-	if part=="Root":
-		v.scale=Vector3(1,1-ratio*.6,1-ratio*.65)
-		v.position.y=-ratio*.18
-	elif part!="Bough":
-		var stage=clampi(floori(ratio*4.),1,3)
-		var width:float={"Foot":1.29,"Stem":1.1,"Knot":1.1,"Tip":.79,"Spire":.97}[part]
-		width*=1.-stage*.17
-		v.scale=Vector3(width,1,width)
+	var stage=clampi(floori(ratio*4.),1,3)
+	var width=1.-stage*.17
+	v.scale=Vector3(width,1,width)
+	var bounds:CollisionShape3D=body.get_node("Bounds")
+	bounds.scale=v.scale
+	if part=="Foot":v.get_node("Laub").scale=Vector3.ONE/v.scale

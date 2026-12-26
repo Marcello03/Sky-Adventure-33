@@ -2,6 +2,10 @@
 
 Arbeitsgrundlage nach M1 für [Sonnenriff](INSELPLAN.md) und die [weiteren Meilensteine](ROADMAP.md). Die Abschnitte zu SkySaga beschreiben Referenzen. Die Entwürfe für Sonnenriff sind Vorschläge zur Erprobung im Spiel.
 
+## Aktueller Massstab für Assets
+
+Die [Stilreferenzen mit Spielbildern und Quellen](STILREFERENZEN.md) zeigen die gewünschte Form, Materialzeichnung und Schärfe. Für neue Modelle dort beginnen.
+
 ## Bildatlas zum Wiederfinden
 
 Vier Galerieseiten mit je 20 Vorschaubildern gesichtet. Die zehn Bilder der Übersichtsseite überschneiden sich mit der Galerie. Die 80 Einträge enthalten ähnliche Motive, Menüs und Werbung. Sie sind keine 80 unabhängigen Belege. Dazu kommen ausgewählte größere Portfolioansichten und die beiden Nutzerlieferungen mit vier und fünf Bildern. Bei den Browserbildern nur klar zuordenbare Spielansichten verwenden. Die Suchergebnisse enthalten auch fremde Spiele. Keine externen Bilddateien ins Spiel übernommen.

@@ -191,3 +191,15 @@ Normale Erdblöcke an die Graskante angeglichen. Nächster Abgleich für Hand un
 - Bei Reliefmustern auch die Lichtkante aus der Nähe prüfen. Einzelne Kreisstempel hinterlassen sichtbare Wellen. Referenz ist Erde-Nahaufnahme.png.
 
 - Stein V5, Erde und Gras mit räumlichen Bruchstufen und Werkzeugfortschritt eingebaut. Nächster Schritt ist der visuelle Abgleich der Erzadern mit dem V5-Bruch beim Abbau.
+
+- Stamm V18 im Spiel geprüft. Als Nächstes Übergang von den Wurzeln zur neuen Rinde prüfen.
+
+- Wald V19 auf der Startinsel getestet. Als Nächstes die Bildrate im dichtesten Teil des Waldes mit V18 vergleichen.
+
+- Wald V20 mit zweiblockigem Fuss, neuen Ästen und Laub im Spiel geprüft. Als Nächstes die Wiederholung der Rindenmotive an benachbarten Bäumen beurteilen.
+
+- Wald V21 mit vier dreistufigen Vorsprüngen geprüft. Nächster Sichttest am Stammfuss aus normaler Spielerhöhe.
+
+- V22 Holzdetails und globale Bildqualität verglichen. Nächster Test ist die Bildruhe bei langsamer Kamerafahrt im Vollbild.
+
+- Visuelle Stilreferenzen in STILREFERENZEN.md hinterlegt. Kamerafahrt im Fenster geprüft. Nächster Schritt ist der Vollbild-Leistungstest im Wald.
