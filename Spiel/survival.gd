@@ -144,7 +144,6 @@ func _ready() -> void:
 	fall_start = player.position.y
 	if dead:
 		_death_panel()
-	_save_island()
 
 func _build_island() -> void:
 	var terrain := TWIN.generate(tree_shapes,tree_supports) if twin_layout else STARTER.generate(tree_shapes,expanded_home,tree_supports,beach_layout)
@@ -153,7 +152,7 @@ func _build_island() -> void:
 
 func _refresh_block(cell: Vector3i) -> void:
 	super._refresh_block(cell)
-	if not blocks.has(cell):
+	if not blocks.get(cell) is StaticBody3D:
 		return
 	var body: StaticBody3D = blocks[cell]
 	var visual: MeshInstance3D = body.get_node("Visual")
@@ -1786,6 +1785,11 @@ func _chop_tree(block:StaticBody3D, cell:Vector3i, tool:String, hit:Dictionary):
 	kick.tween_property(mesh,"position",rest,.14).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 func _show_damage(block: StaticBody3D, stage: int, normal: Vector3) -> void:
+	# The struck mesh moves independently until the block breaks.
+	var cell: Vector3i = block.get_meta("cell")
+	if terrain_batches.membership.has(cell):
+		terrain_batches.detach(cell)
+		terrain_batches.flush(self)
 	var visual: MeshInstance3D = block.get_node("Visual")
 	var model := visual as Node3D
 	if model == visual and visual.mesh != null:
@@ -2150,7 +2154,7 @@ func _fell_supported(cut:Vector3i, normal:Vector3) -> int:
 			if seen.has(p):continue
 			seen[p]=true
 			pending.append(p)
-			if not blocks.has(p):continue
+			if not blocks.get(p) is StaticBody3D:continue
 			var body:StaticBody3D=blocks[p]
 			var leaf:bool=tree_shapes.get(p) is String
 			if body.get_meta("placed",false) or body.get_meta("kind")!=(5 if leaf else 4):continue
@@ -2191,7 +2195,7 @@ func _scatter_planks(cell:Vector3i,amount:int) -> void:
 		if blocks.has(p) or stations.has(p):continue
 		while p.y>=-12 and not blocks.has(p):p+=Vector3i.DOWN
 		if p.y< -12 or stations.has(p+Vector3i.UP):continue
-		var support:Node=blocks[p]
+		var support:Object=blocks[p]
 		if support.get_meta("kind")==5:continue
 		var at:=Vector3(p)+Vector3.UP*(-.04 if support.get_meta("timber","")=="Root" else .5)
 		spots.append(at)

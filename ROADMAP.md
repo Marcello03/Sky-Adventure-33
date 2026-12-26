@@ -165,3 +165,15 @@ Lokale Teamkopie vorbereitet. Nächster Schritt ist die private Veröffentlichun
 ## Sky-Adventure-33 · Hauptversion
 
 [Spiel/project.godot](Spiel/project.godot) ist der gemeinsame Stand. Der Mac-Starter öffnet ihn ohne verschachtelten Klon. Gras V42, Stamm V17 und Fackel V22 samt Quellen sind integriert. Godot 4.7.2, Apple M3, isoliertes Profil. Menü, neue Insel, 341 Stammsegmente, 24 Feuerphasen, Handfackel, platzierte Fackel und Speichern geprüft. Windows und bestehende Spielstände ungeprüft. [Anleitung und Bild](README.md).
+
+## Performance · Startinsel und Lichtwald
+
+Terrainbündelung und verteilte Verarbeitung der Chunkgrenzen im Spieltest geprüft. Messwerte in PROJEKT.md. Nächster Messpunkt ist der Aufbau der 21533 Blockkörper beim Weltstart.
+
+## Startinsel · Blockkörper
+
+8 092 verdeckte Blockkörper beim Start eingespart. Freilegen und erneutes Laden geprüft. Als Nächstes die Kosten des verbleibenden Weltaufbaus nach Teilschritten messen.
+
+## Laden und Bruchlandung
+
+Mac-Import bei unverändertem Projekt eingespart. Blockgeometrie wiederverwendet und doppeltes Speichern beim Erstellen entfernt. Rindenfarben und Boden unter den Holzstapeln korrigiert. Nächster Messpunkt ist die erste Darstellung der Insel im Compatibility-Renderer.

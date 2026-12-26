@@ -153,7 +153,7 @@ func schedule():
 			hide_extras(k)
 			var entry=active[k]
 			entry.delta.unload()
-			job={"key":k,"phase":"remove","list":entry.cells.keys(),"i":0}
+			job={"key":k,"phase":"remove","border":{},"list":entry.cells.keys(),"i":0}
 			active.erase(k)
 			return
 	for k in desired:
@@ -161,7 +161,7 @@ func schedule():
 			index[k]=generate(k)
 			var data={"cells":index[k]}
 			var delta=Delta.new(game,Rect2i(OFFSET+k*SIZE,Vector2i(SIZE,SIZE)),4)
-			job={"key":k,"phase":"add","list":data.cells.keys(),"data":data,"delta":delta,"i":0}
+			job={"key":k,"phase":"add","border":{},"list":data.cells.keys(),"data":data,"delta":delta,"i":0}
 			return
 
 func idle():
@@ -169,6 +169,16 @@ func idle():
 	for k in desired:
 		if not active.has(k):return false
 	return true
+
+# Collect seam neighbours within the slice, avoiding a second full scan
+# when the chunk is handed off. Recheck edits when the border is consumed.
+func collect_seam(p:Vector3i):
+	var x:=posmod(p.x-OFFSET.x,SIZE)
+	var z:=posmod(p.z-OFFSET.y,SIZE)
+	if x==0:job.border[p+Vector3i.LEFT]=true
+	elif x==SIZE-1:job.border[p+Vector3i.RIGHT]=true
+	if z==0:job.border[p+Vector3i.FORWARD]=true
+	elif z==SIZE-1:job.border[p+Vector3i.BACK]=true
 
 func tick(budget:=1800):
 	if idle():return
@@ -189,9 +199,11 @@ func tick(budget:=1800):
 				if spec[3]!="":game.blocks[p].set_meta("finish",spec[3])
 				if spec[2]: game.blocks[p].set_meta("placed",true)
 			"draw":
+				collect_seam(p)
 				game._refresh_block(p)
 				batch.append(p)
 			"remove":
+				collect_seam(p)
 				var id=game.blocks[p].get_instance_id()
 				game.blocks[p].free()
 				game.blocks.erase(p)
@@ -200,8 +212,9 @@ func tick(budget:=1800):
 				assert(not is_instance_id_valid(id))
 				freed+=1
 			"border":
-				game._refresh_block(p)
-				batch.append(p)
+				if active.has(key(p)) and game.blocks.has(p):
+					game._refresh_block(p)
+					batch.append(p)
 		if batch.size()>=40 or Time.get_ticks_usec()-start>=budget:break
 	if job.phase=="draw":job.delta.load_cells(batch)
 	if job.phase=="border":sync(batch)
@@ -221,13 +234,7 @@ func tick(budget:=1800):
 						horizon.erase(k)
 					restore_extras(k)
 					loaded+=1
-				var border:={}
-				for cell in job.list:
-					if posmod(cell.x-OFFSET.x,16) not in [0,15] and posmod(cell.z-OFFSET.y,16) not in [0,15]:continue
-					for side in [Vector3i.LEFT,Vector3i.RIGHT,Vector3i.FORWARD,Vector3i.BACK]:
-						var q=cell+side
-						if key(q)!=k and active.has(key(q)) and game.blocks.has(q):border[q]=true
-				job={"key":k,"phase":"border","list":border.keys(),"i":0}
+				job={"key":k,"phase":"border","list":job.border.keys(),"i":0}
 			"border":job={}
 	elapsed_us=Time.get_ticks_usec()-start
 	peak_tick=maxi(peak_tick,elapsed_us)

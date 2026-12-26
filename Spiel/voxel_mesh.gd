@@ -5,6 +5,26 @@ const STEPS := 4
 static var props := {}
 const SIDES: Array[Vector3i] = [Vector3i.UP, Vector3i.DOWN, Vector3i.LEFT, Vector3i.RIGHT, Vector3i.FORWARD, Vector3i.BACK]
 
+# Geometry only depends on exposed faces and whether the inside wedges
+# are closed. Cache immutable arrays across materials, contacts and worlds.
+static var templates := {}
+static func terrain(mask: int, exposed: Array[Vector3i], material: Material, ground: int) -> ArrayMesh:
+	var key := mask | (64 if ground >= 0 else 0)
+	if not templates.has(key):
+		var source := build(exposed,material,Vector3.ONE,RADIUS,STEPS,ground)
+		templates[key] = source.surface_get_arrays(0)
+		return source
+	var arrays: Array = templates[key].duplicate()
+	if ground >= 0:
+		var uv := PackedVector2Array()
+		uv.resize(arrays[Mesh.ARRAY_VERTEX].size())
+		uv.fill(Vector2(ground & 63,1.0 if ground>=64 else 0.0))
+		arrays[Mesh.ARRAY_TEX_UV] = uv
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
+	mesh.surface_set_material(0,material)
+	return mesh
+
 static func prop(size: Vector3) -> ArrayMesh:
 	if not props.has(size):
 		props[size] = build(SIDES, null, size, 0.18)

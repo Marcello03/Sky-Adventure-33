@@ -399,3 +399,23 @@ Frischer Git-Klon mit Godot 4.7.2 unter macOS headless importiert. Nach blockier
 ## Sky-Adventure-33 · Hauptversion
 
 [Spiel/project.godot](Spiel/project.godot) ist der gemeinsame Stand. Der Mac-Starter öffnet ihn ohne verschachtelten Klon. Gras V42, Stamm V17 und Fackel V22 samt Quellen sind integriert. Godot 4.7.2, Apple M3, isoliertes Profil. Menü, neue Insel, 341 Stammsegmente, 24 Feuerphasen, Handfackel, platzierte Fackel und Speichern geprüft. Windows und bestehende Spielstände ungeprüft. [Anleitung und Bild](README.md).
+
+## Terrainbündelung und Lichtwaldgrenzen
+
+Spiel/main.gd und terrain_batches.gd gruppieren identische unbewegte Bodenmeshes in 16³-Zellen ab drei Instanzen. Die Einzelkollisionen und der separate Schattenpfad bleiben bestehen. survival.gd löst getroffene Blöcke für die Bewegung aus der Gruppe. window.gd sammelt nur direkt angrenzende Nachbarn während des Aufbaus oder Entladens. Die Startinsel bleibt vollständig geladen.
+
+Godot 4.7.2 Compatibility auf Apple M3, isoliertes Profil, neue Welt über Menü. 1280 × 800, VSync aus, feste Simulationsschritte bei 60 Hz, Spielerphysik angehalten. Kamerapfad für i = 0 bis 154 ab (2.8, 1.351, 10.2), z minus 0.018 je Schritt, Drehung Y = 0.55 + sin(i × 0.04) × 0.45, Kamera X = −0.24. Letzte 100 Bilder ausgewertet. Median der Zeichenaufrufe 7881 → 3815. Abschnitt vor frame_post_draw im Median 36.82 → 22.74 ms, P95 43.15 → 24.29 ms. Keine Messung der gesamten Framezeit. Weltaufbau 4367 → 4308 ms bei 21533 Blöcken, kein belastbarer Startvorteil. Einzelbild 54 mit mittlerer absoluter RGB-Abweichung unter 0.013 je Kanal von 255.
+
+Treffer, Entfernen und Neusetzen einer gebündelten Graszelle geprüft. Lichtwald Seed 333, Fenster bei z=12 auf x=140, 157, 174 und 140 jeweils bis zum Leerlauf geladen. 21 Chunk-Ladevorgänge und 17678 freigegebene Blockkörper, Rückkehr erfolgreich. Der Test misst keine Laufzeitspitzen während echter Spielbewegung.
+
+## Startinsel · Verdeckter Untergrund
+
+Spiel/main.gd speichert vollständig eingeschlossene natürliche Untergrundzellen der Typen 0, 1, 2, 6 und 10 unter y=0 beim Laden als BuriedCell. Die erste freigelegte Seite erzeugt Körper, Visual und Bounds sofort. Einmal aktive Körper bleiben bis zum Neuladen erhalten. Platzierte Blöcke, Erze und Baumformen bleiben aktiv. Spiel/survival.gd und Spiel/campaign.gd unterscheiden zwischen Daten und Körpern. Das Speicherformat bleibt gleich.
+
+Godot 4.7.2, Apple M3, isoliertes Profil, Kamerapfad wie im vorigen Eintrag. 21 533 gespeicherte Blöcke, 13 441 aktive Blockkörper, 8 092 eingeschlossene Zellen mit je sechs geprüften Nachbarn. 24 276 Szenenknoten entfallen. Einzelmessung beim Start 4308 → 4096 ms. Renderabschnitt Median 22.74 → 22.51 ms bei unverändert 3815 Zeichenaufrufen. Bild 54 mittlere absolute Abweichung je RGB-Kanal unter 0.007 von 255. Keine Änderung der Grafikparameter. Treffer und Neusetzen, Freilegen bei (-30,-1,-9) samt Kollisionsstrahl, Lichtwaldwechsel und erneutes Laden mit 21 532 Zellen und erhaltener Grabung bestanden. Kein Test mit echten Spielständen.
+
+## Weltstart, Stammfarben und Boden an der Bruchlandung
+
+Der Mac-Starter vergleicht vor dem Editorimport die Dateimetadaten von Spielquellen, Importen und Engine mit dem letzten erfolgreichen Durchlauf. SONNENHAIN_REIMPORT=1 erzwingt den Import. Spiel/voxel_mesh.gd und main.gd verwenden identische Blockflächen über Materialvarianten hinweg erneut. survival.gd und campaign.gd speichern erst nach der Werkbankplatzierung. atelier.gd verwendet die linearen Vertexfarben des Stammexports. Die beiden natürlichen Holzstapel gelten für die Berechnung benachbarter Flächen als offen.
+
+Godot 4.7.2 Compatibility, Apple M3, isolierte Testkopie. Mac-Starter mit --headless --quit gemessen, kein interaktives Laden in diesen Zahlen. Erster Lauf 4,69 s, Wiederholung 1,18 s, nach geänderter Quelle 4,71 s. Separate neue Welt wie im vorigen Kameratest 4096 → 4076 ms bis zum nächsten Bild. Kein belastbarer Vorteil bei der ersten Darstellung. Der Renderabschnitt des ersten Bildes beanspruchte in der separaten Profilierung rund 2,8 s. Unveränderte Grafikparameter, 341 Stammsegmente, obere Grasflächen unter beiden Stapeln, Abbau, Strahlprobe, Neusetzen, Lichtwald und erneutes Laden der Grabung geprüft. [Rinde](Asset-Skripte/Rinde-Spieltest.png) und [Boden](Asset-Skripte/Bretter-Spieltest.png).

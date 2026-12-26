@@ -95,7 +95,8 @@ func _ready() -> void:
 		if blocks.has(cell-Vector3i.UP) and not _cell_occupied(cell):
 			stations[cell]="bench"
 			_add_station_visual(cell,"bench")
-		_save_island()
+	# Persist once after seeding the bench, before materializing an expedition.
+	_save_island()
 	if venture_seed != 0:
 		_materialize_encounters()
 		if woodland:live_window.prime(player.position)
@@ -178,8 +179,12 @@ func _add_station_visual(cell: Vector3i, item: String) -> void:
 func _occludes_face(cell: Vector3i) -> bool:
 	if not blocks.has(cell):
 		return false
-	var block: StaticBody3D = blocks[cell]
+	var block: Object = blocks[cell]
 	var kind: int = block.get_meta("kind")
+	# A salvage pile is smaller than its cell. Keep all adjacent faces,
+	# including the walkable ground under both bundles.
+	if kind == 4 and beach_layout and cell in STARTER.TIMBERS and not block.get_meta("placed",false):
+		return false
 	return kind != 5 and (kind != 4 or block.get_meta("placed",false) or not tree_shapes.has(cell))
 
 func _store_extra(data: ConfigFile) -> void:
@@ -819,7 +824,7 @@ func _block_item(block:StaticBody3D,kind:int) -> String:
 
 func _refresh_block(cell:Vector3i) -> void:
 	super._refresh_block(cell)
-	if not blocks.has(cell): return
+	if not blocks.get(cell) is StaticBody3D: return
 	var body:StaticBody3D=blocks[cell]
 	var kind:int=body.get_meta("kind")
 	var visual:MeshInstance3D=body.get_node("Visual")

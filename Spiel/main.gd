@@ -23,6 +23,8 @@ const PEBBLES := [Vector3i(-2, 0, 3), Vector3i(-3, 0, 5), Vector3i(-8, 0, 6), Ve
 var blocks := {}
 var material_cache: Array[ShaderMaterial] = []
 var mesh_cache := {}
+var building_home := true
+var terrain_batches := preload("res://terrain_batches.gd").new()
 var terrain_shadows := preload("res://terrain_shadows.gd").new()
 var objective := Label.new()
 var save_failed := false
@@ -76,6 +78,8 @@ func _ready() -> void:
 		material_cache[10].set_shader_parameter("keep_stone",true)
 	for cell: Vector3i in blocks:
 		_refresh_block(cell)
+	building_home = false
+	terrain_batches.flush(self)
 	_build_props()
 	_build_player()
 	player.position = _respawn_position()
@@ -145,7 +149,19 @@ func _build_island() -> void:
 	for cell: Vector3i in terrain:
 		_add_block(cell, terrain[cell])
 
+# Fully enclosed subsoil needs only its saved identity. All six neighbours
+# are checked before gameplay and again on every neighbouring edit.
+class BuriedCell extends RefCounted:
+	func _init(kind: int):
+		set_meta("kind",kind)
+
 func _add_block(cell: Vector3i, kind: int) -> void:
+	if building_home and cell.x <= 100 and cell.y < 0 and kind in [0,1,2,6,10]:
+		blocks[cell] = BuriedCell.new(kind)
+		return
+	_create_body(cell,kind)
+
+func _create_body(cell: Vector3i, kind: int) -> void:
 	var body := StaticBody3D.new()
 	body.position = Vector3(cell)
 	body.set_meta("cell", cell)
@@ -163,16 +179,45 @@ func _add_block(cell: Vector3i, kind: int) -> void:
 const GROUND_SIDES=[Vector3i.LEFT,Vector3i.RIGHT,Vector3i.FORWARD,Vector3i.BACK]
 
 func _refresh_block(cell: Vector3i) -> void:
+	_refresh_geometry(cell)
+	if cell.x > 100: return
+	var body := blocks.get(cell) as StaticBody3D
+	if body and body.get_meta("kind") in [0,1,2,6,10,11] and not body.has_meta("finish"):
+		var visual: MeshInstance3D = body.get_node("Visual")
+		if visual.mesh:
+			terrain_batches.track(cell,visual)
+		else:
+			terrain_batches.detach(cell)
+	else:
+		terrain_batches.detach(cell)
+	if not building_home and not terrain_batches.dirty.is_empty() and not terrain_batches.pending:
+		terrain_batches.pending = true
+		_flush_terrain.call_deferred()
+
+func _flush_terrain() -> void:
+	terrain_batches.pending = false
+	terrain_batches.flush(self)
+
+func _refresh_geometry(cell: Vector3i) -> void:
 	if not blocks.has(cell):
 		terrain_shadows.update(self, cell, 0, [])
 		return
-	var body: StaticBody3D = blocks[cell]
 	var exposed: Array[Vector3i] = []
 	var mask := 0
 	for index in range(SIDES.size()):
 		if not _occludes_face(cell + SIDES[index]):
 			exposed.append(SIDES[index])
 			mask |= 1 << index
+	var saved: Object = blocks[cell]
+	if saved is BuriedCell:
+		if mask == 0 and not saved.has_meta("placed"): return
+		# Promote only once, before the subclasses add props and materials.
+		_create_body(cell,saved.get_meta("kind"))
+		if saved.has_meta("placed"):
+			blocks[cell].set_meta("placed",true)
+			if saved.has_meta("finish"):
+				blocks[cell].set_meta("finish",saved.get_meta("finish"))
+	var body: StaticBody3D = blocks[cell]
 	var visual: MeshInstance3D = body.get_node("Visual")
 	# Temporary expedition blocks are removed in bulk. Keep their native shadows.
 	var use_batch: bool = cell.x <= 100 and body.get_meta("kind") not in [4, 5]
@@ -196,7 +241,7 @@ func _refresh_block(cell: Vector3i) -> void:
 			ground|=16
 	var key := kind * 64 + mask + (ground+1)*2048
 	if not mesh_cache.has(key):
-		mesh_cache[key] = VOXEL_MESH.build(exposed, material_cache[kind],Vector3.ONE,VOXEL_MESH.RADIUS,VOXEL_MESH.STEPS,ground)
+		mesh_cache[key] = VOXEL_MESH.terrain(mask, exposed, material_cache[kind], ground)
 	visual.mesh = mesh_cache[key]
 	if kind in [3, 8, 9]:
 		_refresh_ore(body, exposed, kind)

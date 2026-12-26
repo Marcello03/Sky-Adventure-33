@@ -11,6 +11,13 @@ static func trunk() -> Mesh:
 	if not timber:
 		var scene := LOG_MODEL.instantiate()
 		timber = scene.mesh if scene is MeshInstance3D else scene.find_child("Stammblock_V17",true,false).mesh
+		# V17 stores the bark and end grain as linear vertex colours.
+		# The GLB imports with a plain white material in Compatibility.
+		var bark := StandardMaterial3D.new()
+		bark.vertex_color_use_as_albedo = true
+		bark.vertex_color_is_srgb = false
+		bark.roughness = .85
+		timber.surface_set_material(0,bark)
 		scene.free()
 	return timber
 
