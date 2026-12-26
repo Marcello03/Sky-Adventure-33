@@ -1,12 +1,17 @@
 shader_type spatial;
 render_mode cull_back, diffuse_burley;
 
-uniform sampler2D meadow : source_color, filter_linear_mipmap, repeat_disable;
-uniform sampler2D fringe : source_color, filter_linear_mipmap, repeat_disable;
+// RGB pigment, alpha relief. No wrap reset at a block or chunk boundary.
+uniform sampler2D stone_cap : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D stone_wall : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D clay : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D meadow : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
+uniform sampler2D fringe : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
+uniform bool stone_pickup = false;
 uniform bool keep_stone = false;
 uniform int kind;
 uniform int climate = -1;
-uniform sampler2D pigment : source_color, filter_linear_mipmap, repeat_disable;
+uniform sampler2D pigment : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
 uniform sampler2D engraving : filter_linear, repeat_disable;
 varying vec3 local_point;
 varying vec3 local_normal;
@@ -25,7 +30,8 @@ float tone(vec2 p) {
 vec3 paint(int id, vec2 p) {
 	vec2 tile=vec2(float(id % 4),float(id / 4));
 	vec2 a=(tile*144.0+vec2(8.5)+fract(p)*127.0)/576.0;
-	return texture(pigment,a).rgb;
+	// Differentiate before wrapping, so tile boundaries do not select a blurry mip.
+	return textureGrad(pigment,a,dFdx(p)*(127./576.),dFdy(p)*(127./576.)).rgb;
 }
 vec3 projection(int id, vec3 position, vec3 weight) {
 	return paint(id, position.zy)*weight.x + paint(id, position.xz)*weight.y + paint(id, position.xy)*weight.z;
@@ -39,6 +45,9 @@ void vertex() {
 	world_point=(MODEL_MATRIX*vec4(VERTEX,1.0)).xyz;
 }
 void fragment() {
+	// Keep the distant block brushwork. At arm's length, sample continuously
+	// around each original grid centre, with subtle smaller pigment variation.
+	float near_mix=1.-smoothstep(1.5,5.,distance(CAMERA_POSITION_WORLD,world_point));
 	vec3 n=abs(normalize(local_normal));
 	vec3 weights=pow(n,vec3(5.0));
 	weights/=max(dot(weights,vec3(1.0)),.001);
@@ -50,34 +59,25 @@ void fragment() {
 	} else if (n.z>n.y) {
 		plane=world_point.xy;
 	}
-	if (kind==0) {
-		vec3 soil=mix(projection(0,at,weights),vec3(.69,.333,.185),.55);
-		soil*=.86+.22*tone(floor(plane*5.0)*.51);
-		// Staggered chips, with a light cut above a darker clay pocket.
-		if (abs(world_point.x)<35. && abs(world_point.z)<30. && n.y<.65) {
-			vec2 clay_uv=plane*vec2(2.6,3.6);
-			clay_uv.x+=floor(clay_uv.y)*.37;
-			float seed=hash(floor(clay_uv));
-			vec2 q=fract(clay_uv)-.5;
-			q.y+=q.x*(seed-.48)*1.25;
-			vec2 chip=abs(q)-vec2(.10+.17*seed,.085);
-			float d=max(max(chip.x,chip.y),(chip.x+chip.y+.05)*.71);
-			float weight=step(.54,seed)*(1.-smoothstep(-.012,.02,d));
-			soil*=1.+weight*mix(-.26,.24,smoothstep(-.04,.04,q.y));
+	if (kind==0 || kind==1) {
+		// Keep the V42 scrolls upright at the original one-tile-per-block scale.
+		vec2 wall_uv=vec2(world_point.x+world_point.z,-world_point.y)+.5;
+		vec3 earth_wall=texture(clay,wall_uv*.5).rgb;
+		vec3 earth_top=texture(clay,(world_point.xz+.5)*.5).rgb;
+		color=mix(earth_wall,earth_top,smoothstep(.14,.92,n.y));
+		if (kind==1) {
+			vec3 cell=floor(world_point-local_point+.5);
+			vec2 tile=mod(vec2(cell.x+cell.y,cell.z+cell.y),2.);
+			vec2 side=vec2(n.x>n.z ? local_point.z : local_point.x,-local_point.y);
+			vec2 a=clamp(local_point.xz+.5,.001,.999);
+			vec2 b=clamp(side+.5,.001,.999);
+			vec3 top=textureGrad(meadow,(tile+a)*.5,dFdx(a)*.5,dFdy(a)*.5).rgb;
+			vec3 edge_color=textureGrad(fringe,(tile+b)*.5,dFdx(b)*.5,dFdy(b)*.5).rgb;
+			// Keep the grass silhouette, replacing the baked brown background.
+			float blades=smoothstep(-.025,.045,edge_color.g-edge_color.r);
+			color=mix(color,edge_color,blades);
+			color=mix(color,top,smoothstep(.14,.92,local_normal.y));
 		}
-		color=soil;
-	}
-	if (kind==1) {
-		// The atlas includes the entire V42 fringe and its painted soil.
-		vec3 cell=floor(world_point-local_point+.5);
-		vec2 tile=mod(vec2(cell.x+cell.y,cell.z+cell.y),2.);
-		vec2 side=vec2(n.x>n.z ? local_point.z : local_point.x,-local_point.y);
-		vec2 a=clamp(local_point.xz+.5,.003,.997);
-		vec2 b=clamp(side+.5,.003,.997);
-		vec3 top=textureGrad(meadow,(tile+a)*.5,dFdx(a)*.5,dFdy(a)*.5).rgb;
-		vec3 edge_color=textureGrad(fringe,(tile+b)*.5,dFdx(b)*.5,dFdy(b)*.5).rgb;
-		color=mix(edge_color,top,smoothstep(.14,.92,local_normal.y));
-		if (local_normal.y<-.5) color=vec3(.141,.061,.032);
 		if (UV.x>.5 && local_normal.y>0.) {
 			vec4 distances=.5+vec4(local_point.x,-local_point.x,local_point.z,-local_point.z);
 			vec4 walls=mod(floor((UV.x+.01)/vec4(1.,2.,4.,8.)),2.);
@@ -91,12 +91,25 @@ void fragment() {
 	if (kind==6 && n.y>.9 && abs(world_point.y-.5)<.02 &&
 			abs(world_point.x)<1.5 && abs(world_point.z)<10.5) {
 		vec2 uv=world_point.xz;
-		float fleck=tone(floor(uv*5.0)*.55);
+		float fleck=tone(mix(floor(uv*5.0),uv*5.0-.5,near_mix)*.55);
 		float border=smoothstep(.94,1.47,abs(uv.x)+.36*(tone(uv*1.9)-.5));
 		vec3 ochre=mix(vec3(.63,.33,.19),vec3(.89,.62,.34),fleck);
 		color=mix(mix(ochre,color,.18),vec3(.58,.66,.21),border);
 	}
-	if ((kind==2 || kind==6 || kind>=10) && n.y<.78) {
+	if (kind==2 && climate!=1 && climate!=2) {
+		vec3 rock=stone_pickup ? local_point : world_point;
+		vec4 lid=texture(stone_cap,(vec2(rock.x,-rock.z)+.5)/6.);
+		vec4 wall=texture(stone_wall,vec2(rock.x+rock.z+.5,rock.y+.5)/6.);
+		vec4 mineral=mix(wall,lid,smoothstep(.26,.94,n.y));
+		color=mineral.rgb;
+		// Surface gradient in view space, also valid on bevels without UV tangents.
+		vec3 dx=dFdx(VERTEX), dy=dFdy(VERTEX);
+		vec3 r1=cross(dy,NORMAL), r2=cross(NORMAL,dx);
+		float det=dot(dx,r1);
+		vec3 grad=dFdx(mineral.a)*r1+dFdy(mineral.a)*r2;
+		NORMAL=normalize(NORMAL-sign(det)*.0114*grad/max(abs(det),1e-9));
+	}
+	if ((kind==6 || kind>=10) && n.y<.78) {
 		vec2 row=plane*vec2(.98,2.05);
 		float shift=mod(floor(row.y),2.0)*.5;
 		row.x+=shift;
@@ -119,9 +132,9 @@ void fragment() {
 		}
 	}
 	// Wet limestone below the grass shelf. Keep the waterline readable in shade.
-	if (kind==2 && world_point.y < -.48 && world_point.y > -1.52 &&
+	if (kind==2 && !stone_pickup && world_point.y < -.48 && world_point.y > -1.52 &&
 			length(world_point.xz-vec2(-6.,1.))<4.95) {
-		float grain=tone(floor(plane*7.)*.34);
+		float grain=tone(mix(floor(plane*7.),plane*7.-.5,near_mix)*.34);
 		float wet=smoothstep(-.9,-.6,world_point.y+.08*(grain-.5));
 		vec3 limestone=mix(vec3(.27,.52,.52),vec3(.84,.75,.52),wet);
 		color=limestone*(.82+.24*grain);
@@ -150,7 +163,7 @@ void fragment() {
 		EMISSION=color*.04;
 	}
 	if (climate>0) {
-		float brush=.79+.18*tone(floor(plane*6.)*.6)+.15*tone(plane*.41);
+		float brush=.79+.18*tone(mix(floor(plane*6.),plane*6.-.5,near_mix)*.6)+.15*tone(plane*.41);
 		if (climate==1 && (kind==0 || kind==2)) {
 			float seam=fract(world_point.y*.96+tone(plane*.52)*.16);
 			color=(kind==0?vec3(1.,.74,.39):vec3(.79,.405,.205))*brush*(.84+.16*smoothstep(.0,.18,seam));
@@ -164,6 +177,9 @@ void fragment() {
 	if (keep_stone && abs(world_point.x)<10.6 && world_point.z < -5.49 && world_point.y > -.51) {
 		vec3 stone = mix(vec3(.19,.37,.48),vec3(.32,.57,.59),max(local_normal.y,0.));
 		color=mix(color,stone*(.94+.12*hash(floor(world_point.xy+.5))),.78);
+	}
+	if (UV.y<-.5 && kind<=2) {
+		color=(kind==2 ? vec3(.10,.30,.34) : vec3(.27,.13,.073))*(UV.y< -1.5 ? .31 : .79);
 	}
 	ALBEDO=color;
 	ROUGHNESS=.86;

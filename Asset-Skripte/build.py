@@ -35,12 +35,24 @@ bpy.ops.export_scene.gltf(filepath=str(out/'fackel.glb'),use_selection=True,expo
 # Four seed variants share periodic boundaries. No extra terrain draw calls.
 import numpy as np
 grass=source('Grasblock').split('    mesh=bpy.data.meshes.new')[0]
+# Sample the original paint field more finely without adding game vertices.
+# Interpolate its regular top grid in bulk and rasterise only the side faces.
+grass=grass.replace("N=64","N=192").replace("M=96","M=192")
+grass=grass.replace("range(40):","range(80):").replace("j/40","j/80").replace("(j+1)/40","(j+1)/80")
+grass=grass[:grass.index("    for i in range(N):")]+grass[grass.index("    for side in exposed:"):]
 scope={'out':out}
-exec(grass+'    return vs,fs,cs',scope)
-size=256
+exec(grass+'    return vs,fs,cs,grid,N',scope)
+size=1024  # 2x supersampling on each axis
 tiles=[np.ones((size*2,size*2,4),dtype=np.float32) for _ in range(2)]
 for k in range(4):
-    vs,fs,cs=scope['block'](1400+k,exposed=(0,))
+    vs,fs,cs,grid,n=scope['block'](1400+k,exposed=(0,))
+    lattice=np.array([[grid[i,j] for i in range(n+1)] for j in range(n+1)],dtype=np.float32)
+    # Centre-aligned bilinear sampling of the continuous, periodic meadow.
+    q=(np.arange(size,dtype=np.float32)+.5)*n/size
+    ix=q.astype(int)
+    w=(q-ix).astype(np.float32)[:,None]
+    row=lattice[:,ix]*(1-w)+lattice[:,ix+1]*w
+    tiles[0][(1-k//2)*size:(2-k//2)*size,k%2*size:(k%2+1)*size,:3]=row[ix]*(1-w[:,None])+row[ix+1]*w[:,None]
     for face in fs:
         p=[vs[i] for i in face]
         if all(z==0 for x,y,z in p):continue
@@ -63,8 +75,13 @@ for k in range(4):
             tile[y0:y1,x0:x1,:3][mask]=np.stack([1-u-w,u,w],-1)[mask]@colors
 for name,data in zip(['wiese','kante'],tiles):
     assert data[:,:,0].max()<1
-    img=bpy.data.images.new(name,size*2,size*2,float_buffer=True)
+    data=data.reshape(size,2,size,2,4).mean(axis=(1,3))
+    img=bpy.data.images.new(name,size,size,float_buffer=True)
     img.pixels.foreach_set(data.ravel())
     img.filepath_raw=str(out/(name+'.png'))
     img.file_format='PNG'
     img.save()
+
+# Bake matching bare earth from the same grass source.
+import runpy
+runpy.run_path(str(asset_root/'erde.py'))['bake'](asset_root,out)

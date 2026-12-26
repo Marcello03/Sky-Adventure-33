@@ -246,11 +246,11 @@ var first_iron:=false
 var gallery_hint:=""
 
 func _has_mining_upgrade() -> bool:
-	return CRAFT.MINING.keys().any(func(k): return k!="sharp" and _count(k)>0)
+	return CRAFT.MINING.keys().any(func(k): return _count(k)>0)
 
 func _gallery_goal() -> String:
 	if not gallery or first_iron or shore_start or venture_seed!=0 or player.position.x>=35 or ship_repaired:return ""
-	if not _has_mining_upgrade() and not (player.position.y<0 and _count("sharp")>0):return ""
+	if not _has_mining_upgrade():return ""
 	var at:=player.position
 	if twin_layout:
 		if at.y< -5:return "Eisen liegt neben beiden Treppen. Die grünen Adern hinter dem Portal enthalten Fragmente."

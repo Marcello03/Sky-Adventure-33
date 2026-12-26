@@ -177,3 +177,17 @@ Terrainbündelung und verteilte Verarbeitung der Chunkgrenzen im Spieltest gepr�
 ## Laden und Bruchlandung
 
 Mac-Import bei unverändertem Projekt eingespart. Blockgeometrie wiederverwendet und doppeltes Speichern beim Erstellen entfernt. Rindenfarben und Boden unter den Holzstapeln korrigiert. Nächster Messpunkt ist die erste Darstellung der Insel im Compatibility-Renderer.
+
+## Nahansicht
+
+Gras und Erde aus kurzer Distanz überarbeitet und mit der Fernansicht verglichen. Nächste Sichtprüfung an Höhlenwänden.
+
+## Erde V42
+
+Normale Erdblöcke an die Graskante angeglichen. Nächster Abgleich für Hand und Inventar.
+
+- Erde und Gras teilen ein durchgehendes Muster. Bei neuen Grasfarben die Trennung von Grün und Braun in blocks.gdshader erneut an der Testwand prüfen.
+
+- Bei Reliefmustern auch die Lichtkante aus der Nähe prüfen. Einzelne Kreisstempel hinterlassen sichtbare Wellen. Referenz ist Erde-Nahaufnahme.png.
+
+- Stein V5, Erde und Gras mit räumlichen Bruchstufen und Werkzeugfortschritt eingebaut. Nächster Schritt ist der visuelle Abgleich der Erzadern mit dem V5-Bruch beim Abbau.

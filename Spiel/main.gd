@@ -58,6 +58,11 @@ func _ready() -> void:
 	for kind in range(NAMES.size()):
 		var material := ShaderMaterial.new()
 		material.shader = BLOCK_SHADER
+		if kind==2:
+			material.set_shader_parameter("stone_cap",preload("res://art/atelier/stone_cap.png"))
+			material.set_shader_parameter("stone_wall",preload("res://art/atelier/stone_wall.png"))
+		if kind in [0, 1]:
+			material.set_shader_parameter("clay", preload("res://art/atelier/erde.png"))
 		if kind == 1:
 			material.set_shader_parameter("meadow", preload("res://art/atelier/wiese.png"))
 			material.set_shader_parameter("fringe", preload("res://art/atelier/kante.png"))
@@ -220,7 +225,7 @@ func _refresh_geometry(cell: Vector3i) -> void:
 	var body: StaticBody3D = blocks[cell]
 	var visual: MeshInstance3D = body.get_node("Visual")
 	# Temporary expedition blocks are removed in bulk. Keep their native shadows.
-	var use_batch: bool = cell.x <= 100 and body.get_meta("kind") not in [4, 5]
+	var use_batch: bool = cell.x <= 100 and body.get_meta("kind") not in [4, 5] and not visual.has_meta("intact")
 	terrain_shadows.update(self, cell, mask if use_batch else 0, exposed)
 	visual.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF if use_batch else GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 	if exposed.is_empty():

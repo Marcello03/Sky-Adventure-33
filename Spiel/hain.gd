@@ -130,7 +130,7 @@ static func dress(v:MeshInstance3D,cell:Vector3i,shapes:Dictionary):
 				hitbox.shape=box
 				body.set_meta("tree_bounds",box.size)
 
-const RESISTANCE={"Foot":12,"Stem":9,"Knot":9,"Spire":6,"Tip":6,"Root":6,"Bough":3}
+const RESISTANCE={"Foot":12,"Stem":12,"Knot":12,"Spire":12,"Tip":12,"Root":12,"Bough":12}
 
 static func cut(body:StaticBody3D, damage:int):
 	var part:String=body.get_meta("timber")

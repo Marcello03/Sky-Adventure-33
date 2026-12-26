@@ -161,6 +161,9 @@ func _refresh_block(cell: Vector3i) -> void:
 	if visual.mesh == null:
 		return
 	var kind: int = body.get_meta("kind")
+	if visual.has_meta("intact"):
+		visual.set_meta("intact",visual.mesh)
+		visual.mesh=STONE_BREAK.build(visual.mesh,visual.get_meta("stage"),visual.get_meta("impact"))
 	if expanded_home and abs(cell.x)<32 and kind in [4,5] and tree_shapes.has(cell) and not body.get_meta("placed",false):
 		HAIN.dress(visual,cell,tree_shapes)
 		if kind==4 and cut_wood.has(cell):
@@ -1607,13 +1610,14 @@ func _target() -> Dictionary:
 	return live_window.resolve(hit) if live_window!=null else hit
 
 func _hits_required(kind: int, tool: String) -> int:
-	if tool=="sharp" and kind==0:return 1
+	if kind in [0,1,4,7] and tool in ["sharp","stone_axe"]:
+		return CRAFT.CHOPPING[tool]
 	if tool=="hammer" and kind in [2,6]:
 		return 1
 	if kind == 4:
 		return CRAFT.CHOPPING.get(tool,4)
 	if kind in [2, 3, 6, 8, 9, 10, 11, 12]:
-		return CRAFT.MINING.get(tool,6)
+		return CRAFT.MINING.get(tool,0)
 	return 1 if kind == 5 else 2
 
 func _press(side: int) -> void:
@@ -1739,20 +1743,22 @@ func _apply_impact(hit: Dictionary, tool: String) -> void:
 		_announce("Das Fundament des Windtors bleibt frei.")
 		return
 	var kind: int = block.get_meta("kind")
-	if kind in [3, 8, 9] and tool not in CRAFT.MINING:
-		_announce("Nimm einen scharfkantigen Stein, eine Steinaxt oder eine Spitzhacke.")
+	var required := _hits_required(kind, tool)
+	if required==0:
+		mine_bar.hide()
+		_announce("Für Stein und Erz brauchst du eine Steinaxt oder ein besseres Abbauwerkzeug.")
 		return
 	if kind==4 and block.has_meta("timber"):
 		_chop_tree(block,cell,tool,hit)
 		return
-	var required := _hits_required(kind, tool)
-	var strikes := int(block_hits.get(cell, 0)) + 1
+	# Twelve units preserve partial damage when switching hands or tools.
+	var strikes := int(block_hits.get(cell, 0)) + int(12.0/required)
 	block_hits[cell] = strikes
-	var ratio := minf(float(strikes) / required, 1.0)
+	var ratio := minf(float(strikes) / 12.0, 1.0)
 	mine_bar.value = ratio
 	mine_bar.visible = ratio < 1.0
 	_impact_effect(hit.position, hit.normal, kind)
-	if strikes >= required:
+	if strikes >= 12:
 		_break_block(cell, block, kind)
 	else:
 		_show_damage(block, clampi(ceili(ratio * 3.0), 1, 3), hit.normal)
@@ -1784,6 +1790,7 @@ func _chop_tree(block:StaticBody3D, cell:Vector3i, tool:String, hit:Dictionary):
 	kick.tween_property(mesh,"position",rest-Vector3(hit.normal.x,0,hit.normal.z)*.045,.04)
 	kick.tween_property(mesh,"position",rest,.14).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
+const STONE_BREAK=preload("res://stone_break.gd")
 func _show_damage(block: StaticBody3D, stage: int, normal: Vector3) -> void:
 	# The struck mesh moves independently until the block breaks.
 	var cell: Vector3i = block.get_meta("cell")
@@ -1792,7 +1799,20 @@ func _show_damage(block: StaticBody3D, stage: int, normal: Vector3) -> void:
 		terrain_batches.flush(self)
 	var visual: MeshInstance3D = block.get_node("Visual")
 	var model := visual as Node3D
-	if model == visual and visual.mesh != null:
+	if block.get_meta("kind") in [0,1,2] and visual.mesh!=null:
+		var marker:=visual.get_node_or_null("Fracture")
+		if marker==null:
+			marker=Node.new()
+			marker.name="Fracture"
+			visual.add_child(marker)
+			visual.set_meta("intact",visual.mesh)
+			# The former flat shadow cap would black out the recessed pieces.
+			terrain_shadows.update(self,cell,0,[])
+			visual.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+		visual.set_meta("impact",normal)
+		visual.set_meta("stage",stage)
+		visual.mesh=STONE_BREAK.build(visual.get_meta("intact"),stage,normal)
+	elif visual.mesh != null:
 		var fracture := visual.get_node_or_null("Fracture") as MeshInstance3D
 		if fracture == null:
 			fracture = MeshInstance3D.new()
@@ -1853,8 +1873,9 @@ func _impact_effect(at: Vector3, normal: Vector3, kind: int, timber_tool:="", br
 			arc.tween_property(flake,"scale",Vector3.ZERO,.19).set_delay(.24)
 		get_tree().create_timer(.46).timeout.connect(fragment_root.queue_free)
 		return
-	for index in range(12 if gleam else 5):
-		var chip := PROPS.box(fragment_root, Vector3(0.061, 0.043, 0.052), Vector3.ZERO, COLORS[kind].lightened(0.20))
+	var tint:Color=Color("#438f9a") if kind==2 else COLORS[kind]
+	for index in range(12 if gleam or kind==2 else 5):
+		var chip := PROPS.box(fragment_root, Vector3(0.061, 0.043, 0.052), Vector3.ZERO, tint.lightened(randf_range(.04,.23)))
 		if gleam:
 			var mat:=StandardMaterial3D.new()
 			mat.emission_enabled=true
@@ -1893,7 +1914,38 @@ func _break_block(cell: Vector3i, block: StaticBody3D, kind: int) -> void:
 func _drop_block(cell: Vector3i, item: String) -> void:
 	# Credit the item in the same save as the removed cell. The flight is purely visual.
 	_gain(item,1)
-	_fly_item(Vector3(cell),item)
+	if item=="stone":
+		_fly_stone(Vector3(cell))
+	else:
+		_fly_item(Vector3(cell),item)
+
+var stone_pickup_mesh:ArrayMesh
+func _fly_stone(origin:Vector3) -> void:
+	if stone_pickup_mesh==null:
+		var mat:=material_cache[2].duplicate() as ShaderMaterial
+		mat.set_shader_parameter("stone_pickup",true)
+		stone_pickup_mesh=VOXEL_MESH.build(SIDES,mat,Vector3.ONE,.051,6)
+	var drop:=MeshInstance3D.new()
+	drop.mesh=stone_pickup_mesh
+	drop.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(drop)
+	drop.position=origin
+	drop.scale=Vector3.ONE*.32
+	var landing:=get_viewport().get_visible_rect().size
+	var slot:=equipped.find("stone")
+	landing.x=landing.x*.5-283+slot*62 if slot>=0 else landing.x*.5-344
+	landing.y-=81
+	var peak:=origin+origin.direction_to(camera.global_position)*.72+Vector3.UP*.29
+	var arc:=drop.create_tween()
+	arc.tween_method(func(t:float):
+		var to_pack:=smoothstep(.29,1.,t)
+		var size:=lerpf(.32,.68,smoothstep(0.,.25,t))
+		drop.scale=Vector3.ONE*lerpf(size,.008,to_pack)
+		drop.rotation=Vector3(.42*t,1.54*t,-.31*t)
+		var rise:=origin.lerp(peak,smoothstep(0.,.35,t))
+		drop.position=rise.lerp(camera.project_position(landing,.45),to_pack)
+	,.0,1.,.57)
+	arc.tween_callback(drop.queue_free)
 
 func _fly_item(origin:Vector3,item:String) -> void:
 	var icon:=TextureRect.new()

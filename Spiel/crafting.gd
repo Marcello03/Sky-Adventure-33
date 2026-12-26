@@ -44,8 +44,8 @@ const DAMAGE := {
 	"dune_blade":4,
 	"grove_blade":4,"hammer":7, "stone_sword":3, "iron_sword":4, "storm_sword":5}
 const TOOL_DAMAGE := {"sharp":1, "stone_axe":2}
-const MINING := {"sharp":6, "stone_axe":3, "stone_pick":3, "iron_pick":2, "storm_pick":1}
-const CHOPPING := {"sharp":4, "stone_axe":3, "iron_axe":2, "storm_axe":1}
+const MINING := {"stone_axe":4, "iron_axe":2, "storm_axe":1, "stone_pick":3, "iron_pick":2, "storm_pick":1}
+const CHOPPING := {"sharp":4, "stone_axe":2, "iron_axe":2, "storm_axe":1}
 const RECIPES := {
 	"wild_bar":["furnace",1,{"wild_ore":2,"plank":1}],
 	"wild_blade":["anvil",1,{"wild_bar":2,"plank":1}],
@@ -242,7 +242,7 @@ const USES := {
 	"storm_ingot":"Für Sturmwaffen. Plane drei Fragmente für den nächsten Schlüsselstein ein.",
 	"fragment":"In Erzadern der Tiefe und als Beute der Inselwächter.",
 	"feather":"Von Hühnern oder im Handel bei der Abenteuergilde.",
-	"ore":"Mit Stein oder Axt abbauen, im Ofen schmelzen.",
+	"ore":"Ab der Steinaxt abbauen, im Ofen schmelzen.",
 	"bench":"Platziere sie, um Steinschwerter zu schmieden.",
 	"plank":"Direkt aus Bäumen und Wrackteilen. Für Werkzeuge, Fackeln und Bauwerke.",
 	"sharp":"Am Boden aufheben oder aus Stein schlagen.",
@@ -250,7 +250,7 @@ const USES := {
 	"furnace":"Schmilzt Eisenerz mit Holz zu Barren.",
 	"anvil":"Hier entstehen Eisenwaffen und Werkzeuge.",
 	"torch":"Beleuchtet Wege und dunkle Höhlen.",
-	"stone_axe":"Zum Fällen von Bäumen und Sammeln von Holz.",
+	"stone_axe":"Baut auch Stein, Eisen und Schlüsselsteinadern ab.",
 	"iron_axe":"Eine eiserne Schneide für die Holzernte.",
 	"stone_pick":"Für den Abbau von Stein und Erz.",
 	"iron_pick":"Eine eiserne Spitze für den Bergbau.",
@@ -263,8 +263,10 @@ const USES := {
 static func purpose(item: String) -> String:
 	if item in TWO_HANDED or item.ends_with("_blade"):
 		return USES[item]
-	if item in TOOL_DAMAGE:
-		return "Holz, Stein und Erz · %d Schaden" % TOOL_DAMAGE[item]
+	if item=="sharp":
+		return "Erde und Holz · 4 Treffer · 1 Schaden"
+	if item=="stone_axe":
+		return "Erde und Holz · 2 Treffer · Stein und Erz · 4 Treffer · 2 Schaden"
 	if item in DAMAGE:
 		return "Nahkampf · %d Schaden je Treffer" % DAMAGE[item]
 	if item in MINING:

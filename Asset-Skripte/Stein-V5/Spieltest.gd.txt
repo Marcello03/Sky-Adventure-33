@@ -1,0 +1,123 @@
+extends SceneTree
+func _initialize(): run.call_deferred()
+func run():
+	if not OS.get_user_data_dir().ends_with("SteinTestV5_33"): quit(2);return
+	var menu=load("res://menu.tscn").instantiate()
+	root.add_child(menu)
+	await process_frame
+	var slot=1
+	while FileAccess.file_exists(menu._path(slot)):slot+=1
+	menu._create(slot)
+	var start=Time.get_ticks_msec()
+	menu._open(slot,true)
+	print("Built ",Time.get_ticks_msec()-start)
+	await process_frame
+	var game
+	for c in menu.get_children():
+		if c.has_method("_gain"):game=c
+	print("start ",Time.get_ticks_msec()-start," blocks ",game.blocks.size())
+	var hidden=0
+	for c in game.blocks:
+		if game.blocks[c] is StaticBody3D:continue
+		hidden+=1
+		for side in game.SIDES:assert(game._occludes_face(c+side))
+	print("HIDDEN ",hidden," ACTIVE ",game.blocks.size()-hidden)
+	game.player.set_physics_process(false)
+	game.set_physics_process(false)
+	await create_timer(1.1).timeout
+	for x in range(-4,5):
+		for z in range(-3,3):
+			game._add_block(Vector3i(x,15,z),2 if x<=0 else (0 if x==1 else 1))
+		for y in range(16,18):
+			game._add_block(Vector3i(x,y,-3),2)
+	for x in range(-4,5):
+		for z in range(-3,3):
+			game._refresh_neighbors(Vector3i(x,15,z))
+		for y in range(16,18):
+			game._refresh_neighbors(Vector3i(x,y,-3))
+	game.camera.global_position=Vector3(1,18.3,3.2)
+	game.camera.look_at(Vector3(1,15.5,0))
+	for i in range(5):
+		if i>0:
+			for x in [0,1,2]:
+				var cell=Vector3i(x,15,0)
+				var kind=game.blocks[cell].get_meta("kind")
+				var item=game._block_item(game.blocks[cell],kind)
+				var count=game._count(item)
+				if i==1 and x==0:
+					hit(game,cell,"sharp")
+					assert(not game.block_hits.has(cell))
+				hit(game,cell,"stone_axe" if x==0 else "sharp")
+				assert(game.blocks.has(cell)==(i<4))
+				assert(game._count(item)==count+int(i==4))
+				if i<4:assert(game.blocks[cell].get_node("Visual").get_meta("stage")==i)
+		if i==4:
+			await create_timer(.16).timeout
+			await RenderingServer.frame_post_draw
+			root.get_texture().get_image().save_png("user://fund.png")
+			await create_timer(.48).timeout
+		else:
+			await create_timer(.34).timeout
+		await RenderingServer.frame_post_draw
+		root.get_texture().get_image().save_png("user://stufe%d.png"%i)
+		print("CHECK stage ",i)
+	for kind in [3,8,4,1,0,7,2]:
+		for tool in ["sharp","stone_axe"]:
+			var cell=Vector3i(kind,22,1 if tool=="sharp" else 0)
+			game._add_block(cell,kind)
+			game._refresh_neighbors(cell)
+			if kind in [3,8,2] and tool=="sharp":
+				for i in 5:hit(game,cell,tool)
+				assert(not game.block_hits.has(cell))
+				continue
+			var target=4 if tool=="sharp" or kind in [2,3,8] else 2
+			for i in target:
+				hit(game,cell,tool,Vector3.RIGHT)
+				assert(game.blocks.has(cell)==(i+1<target))
+			print("CHECK ",kind,tool,target)
+	# Tree parts use persistent damage, unlike loose wooden blocks.
+	for tool in ["sharp","stone_axe"]:
+		var tree
+		for p in game.blocks:
+			if game.blocks[p] is StaticBody3D and game.blocks[p].get_meta("timber","") in ["Stem","Foot"]:
+				tree=p
+				break
+		if tree!=null:
+			var hits=4 if tool=="sharp" else 2
+			for i in hits:
+				hit(game,tree,tool,Vector3.RIGHT)
+				assert(game.blocks.has(tree)==(i+1<hits))
+			print("CHECK TREE ",tool,hits)
+	var mixed=Vector3i(1,15,1)
+	hit(game,mixed,"sharp")
+	hit(game,mixed,"stone_axe")
+	assert(game.block_hits[mixed]==9)
+	hit(game,mixed,"sharp")
+	assert(not game.blocks.has(mixed))
+	print("CHECK mixed")
+	var dummy=Node3D.new()
+	game.add_child(dummy)
+	dummy.global_position=game.camera.global_position-game.camera.global_basis.z*1.4-Vector3.UP*.53
+	var idx=game.chickens.size()
+	game.chickens.append({"bird":dummy,"sheep":true})
+	for tool in ["sharp","stone_axe","stone_sword"]:
+		assert(game._attack_animal(tool))
+	assert(game.blades[idx]==1)
+	print("CHECK 1+2+3")
+	game.chickens.pop_back()
+	game.blades.erase(idx)
+	dummy.queue_free()
+	var count=game._count("stone")
+	game._save_island()
+	menu._return_to_menu(game)
+	await process_frame
+	menu.busy=false
+	menu._open(slot,false)
+	await process_frame
+	for c in menu.get_children():
+		if c.has_method("_gain"):game=c
+	assert(game._count("stone")==count and not game.blocks.has(Vector3i(0,15,0)))
+	print("PASS reload")
+	quit()
+func hit(g,c,t,n=Vector3.UP):
+	g._apply_impact({"collider":g.blocks[c],"position":Vector3(c)+n*.5,"normal":n},t)

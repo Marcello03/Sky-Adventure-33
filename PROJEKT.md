@@ -419,3 +419,24 @@ Godot 4.7.2, Apple M3, isoliertes Profil, Kamerapfad wie im vorigen Eintrag. 21 
 Der Mac-Starter vergleicht vor dem Editorimport die Dateimetadaten von Spielquellen, Importen und Engine mit dem letzten erfolgreichen Durchlauf. SONNENHAIN_REIMPORT=1 erzwingt den Import. Spiel/voxel_mesh.gd und main.gd verwenden identische Blockflächen über Materialvarianten hinweg erneut. survival.gd und campaign.gd speichern erst nach der Werkbankplatzierung. atelier.gd verwendet die linearen Vertexfarben des Stammexports. Die beiden natürlichen Holzstapel gelten für die Berechnung benachbarter Flächen als offen.
 
 Godot 4.7.2 Compatibility, Apple M3, isolierte Testkopie. Mac-Starter mit --headless --quit gemessen, kein interaktives Laden in diesen Zahlen. Erster Lauf 4,69 s, Wiederholung 1,18 s, nach geänderter Quelle 4,71 s. Separate neue Welt wie im vorigen Kameratest 4096 → 4076 ms bis zum nächsten Bild. Kein belastbarer Vorteil bei der ersten Darstellung. Der Renderabschnitt des ersten Bildes beanspruchte in der separaten Profilierung rund 2,8 s. Unveränderte Grafikparameter, 341 Stammsegmente, obere Grasflächen unter beiden Stapeln, Abbau, Strahlprobe, Neusetzen, Lichtwald und erneutes Laden der Grabung geprüft. [Rinde](Asset-Skripte/Rinde-Spieltest.png) und [Boden](Asset-Skripte/Bretter-Spieltest.png).
+
+## Nahansicht der Blöcke
+
+Asset-Skripte/build.py berechnet die vier V42-Varianten mit 192 statt 64 Abtastschritten oben, dichterer Seitenabtastung und vier Mustern je Ausgabepixel. In Spiel/art/atelier liegen zwei Atlanten mit je 1024² Pixeln. Spiel/blocks.gdshader blendet die groben Raster an Erde, Stein und Biomflächen bis fünf Einheiten Entfernung wieder ein. Mipmaps und anisotrope Filterung für die Atlanten inklusive art/soft/pigment_atlas.png. Mehr Texturspeicher, keine zusätzlichen Terrainpolygone.
+
+Godot 4.7.2, M3 Compatibility, isolierte neue Insel, 1280 × 800. Gleiche Kameras für Gras, Erde und Fernansicht in Asset-Skripte/Nahvergleich. Treppen an Grasmustern und harte Rastergrenzen an der Erdkante reduziert. Keine Leistungsstudie oder Prüfung aller Biome.
+
+## Erde und Gras V42
+
+Asset-Skripte/erde.py verwendet die Farbfunktion des Grasblock-Skripts ohne Grasdecke und ergänzt die Lehmflecken nach oben. build.py startet den Schritt beim Neubau. Spiel/main.gd und blocks.gdshader verwenden für normale Erde vier Varianten aus art/atelier/erde.png mit Mipmaps und anisotroper Filterung. Auf einer temporären Wand in Godot 4.7.2 auf Apple M3 aus der Nähe und Entfernung geprüft, zusätzlich an der Startinsel. [Spielaufnahme](Asset-Skripte/Erde-Spieltest.png). Inventarbild und gehaltenes Modell unverändert.
+
+### Durchgehende Erde
+Asset-Skripte/erde.py erzeugt die periodische erde.png. Spiel/main.gd und blocks.gdshader verwenden die ursprünglichen V42-Motive in Originalgrösse mit durchgehenden Übergängen zwischen Erde und Grasuntergrund. Godot-Test mit vier Reihen und wechselnder Grasdecke bestanden, siehe Asset-Skripte/Erdwand-Spieltest.png.
+
+Die Schnörkel in Asset-Skripte/erde.py verwenden durchgehende Pinselzüge für Kontur, Licht und Schatten. Godot-Nahaufnahme in Asset-Skripte/Erde-Nahaufnahme.png. Auflösung und Shader bleiben gleich.
+
+### Stein V5 und Werkzeugfortschritt
+Die freigegebene Blender-Studie liefert zwei periodische Farbtexturen mit Relief im Alphakanal und neun Bruchstücke je Trefferstufe (Frames 30/50/70). Asset-Skripte/Stein-V5/Stein.py mit Blender 5.3 im Hintergrund in einem leeren Arbeitsordner ausführen, anschliessend vom Projektstamm aus Blender mit -b Pfad/Stein.blend -P Asset-Skripte/Stein-V5/export.py starten. Die geprüften Laufzeitdaten liegen in Spiel/art/atelier. Beim Import Alpharandkorrektur auslassen.
+Spiel/main.gd, blocks.gdshader, stone_break.gd und survival.gd verwenden die getroffene Fläche, lösen nur beschädigte Blöcke aus dem Sammelmesh und ersetzen deren Schatten. Stein fliegt als Würfel zur Leiste. Der Inventareintrag wird bereits beim Abbau gespeichert. Eigene Biomfarben und der Kalkstein am Wasser bleiben bestehen.
+crafting.gd, campaign.gd, hain.gd und survival.gd regeln den Einstieg. Erde, Gras und Holz benötigen mit dem scharfkantigen Stein vier und mit der Steinaxt zwei Treffer. Stein, Eisen und Fragmente sind für den scharfkantigen Stein gesperrt und kosten mit der Steinaxt vier Treffer. Schaden bleibt beim Werkzeugwechsel anteilig erhalten. Normale Blockrisse gelten wie bisher nur für die laufende Sitzung.
+Test mit Godot 4.7.2 auf Apple M3 in separater Kopie mit eigenem Nutzerordner SteinTestV5_33. Spieltest.gd.txt nur dort als probe.gd über --script res://probe.gd ausführen. Menü, Treffer oben und seitlich, Baum, Werkzeugwechsel, Sperre, Inventar, Schadensfolge 1/2/3 an einem Testtier und erneutes Öffnen bestanden. Bilder im selben Ordner. Gegnerpfad anhand der gemeinsamen Schadenswerte geprüft, kein kompletter Kampfdurchlauf.
