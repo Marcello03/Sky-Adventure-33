@@ -295,7 +295,7 @@ func _first_steps() -> String:
 		return "Steinschwert an der Werkbank  ·  1 Brett und %d/2 Stein."%mini(2,_count("stone"))
 	if _count("keystone")>0: return "Waldschlüssel bereit. Am Tiefentor E drücken."
 	if twin_layout and _count("fragment")<3:return "Burgkeller · Grüne Adern hinter dem Portal. Fragmente %d/3."%_count("fragment")
-	if _count("fragment")<3: return "Rechts vor der Burg hinabsteigen. Türkise Fragmente %d/3."%_count("fragment")
+	if _count("fragment")<3: return "Rechts vor der Burg hinabsteigen. Grüne Fragmente %d/3."%_count("fragment")
 	if twin_layout:return "Am Ofen links vom Portal 3 Fragmente zum Waldschlüssel formen."
 	return "In der Grotte an der Schmiede 3 Fragmente zum Waldschlüssel formen."
 

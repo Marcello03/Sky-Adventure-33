@@ -21,6 +21,14 @@ void fragment(){
 	vec3 p=floor(local*(leaves?vec3(6.,8.,6.):vec3(14.,4.,14.)));
 	float patch=fract(sin(dot(p,vec3(16.3,52.1,7.2)))*635.1);
 	if(!leaves) base*=.93+.14*patch;
+	if(leaves && !ground){
+		vec3 q=local*vec3(3.8,5.2,3.8)+tint*4.;
+		vec3 f=fract(q);
+		vec3 fade=smoothstep(vec3(0.),vec3(.09),min(f,1.-f));
+		float facet=fract(sin(dot(floor(q),vec3(17.3,41.7,8.5)))*513.7);
+		base*=1.+(facet-.5)*vec3(.29,.16,.21)*fade.x*fade.y*fade.z;
+		base+=vec3(.046,.036,.005)*smoothstep(.69,.88,patch);
+	}
 	if(leaves){
 		base*=mix(vec3(.76,.93,1.09),vec3(1.19,1.06,.78),tint);
 		base*=mix(vec3(.73,.85,1.),vec3(1.10,1.05,.89),smoothstep(-.39,.36,local.y));

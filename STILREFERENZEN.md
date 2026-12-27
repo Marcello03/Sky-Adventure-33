@@ -42,3 +42,71 @@ Am [Werkbankmodell](Produktion/Werkbank/Windwerft_03.blend) lassen sich Verbindu
 6. **Entscheidung sichern.** Nach ausdrücklicher Abnahme Bild, Datei und freigegebene Eigenschaften ergänzen. Experimentelle Varianten getrennt halten. Bereits gelobte Merkmale bei späteren Korrekturen erhalten.
 
 **Beispiel für ein neues Item** · Bei einem Holzhammer zuerst den schweren Kopf, den Griff und den sichtbaren Keil ausformen. Eine stärker abgeschlagene Schlagkante erzählt, wo er benutzt wurde. Auf der Stirnseite endet die Maserung in einer eckigen Spirale. Am Stiel laufen zwei längere Fasern bis zur Hand. In Inventargrösse muss schon der Kopf den Hammer von der Axt unterscheiden.
+
+## Eisenerz V1 · Entwurf zur Abnahme
+
+[Spielansicht](Asset-Skripte/Eisenerz-V1/Eisen.png) · [Lichtreflex](Asset-Skripte/Eisenerz-V1/Glanz.jpg) · [Dritter Treffer](Asset-Skripte/Eisenerz-V1/Bruch.png) · [Abbau im Spiel](Asset-Skripte/Eisenerz-V1/Eisenerz.mp4)
+
+Die rechteckigen Einschlüsse werfen kurze Schatten. Die schmale helle Kante bleibt auch auf den langen Stücken weich. Helle und dunkle Felder liegen versetzt auf der Metallfläche. Beim Abbau behalten die Platten ihre Form und Anordnung, während darunter der Naturstein V8 aufbricht. Quelle im Projekt unter Spiel/iron.gd und Spiel/iron.gdshader.
+
+## Eisenerz V2 · Entwurf zur Abnahme
+
+[Vorher](Asset-Skripte/Eisenerz-V1/Eisen.png) · [Neue Form](Asset-Skripte/Eisenerz-V2/Eisen.png) · [Nahaufnahme](Asset-Skripte/Eisenerz-V2/Nah.png) · [Bewegung](Asset-Skripte/Eisenerz-V2/Eisenerz-V2.mp4)
+
+Metall in ungleichen Gruppen bis zum Steinrand führen. Überlappende Riegel unterschiedlich tief setzen, damit eine Kante vor der nächsten lesbar bleibt. Pro Ecke unterschiedlich viel Material abrunden. Auf der Stirnfläche greifen helle und dunkle Vierecke ineinander. Kurze Lichtlinien an ausgewählten Kanten, gelegentlich ein kleiner Riss mit einer hellen Seite. Die Zeichnung bleibt im Metall verankert, der Glanz läuft darüber hinweg.
+
+## Eisenerz V3 · Lichtstudie zur Abnahme
+
+[Sonne](Asset-Skripte/Eisenerz-V3/Sonne.png) · [Burgkeller](Asset-Skripte/Eisenerz-V3/Keller.png) · [Fackel](Asset-Skripte/Eisenerz-V3/Fackel.png) · [Abbau](Asset-Skripte/Eisenerz-V3/Eisenerz-V3.mp4)
+
+Die Farbe der Lichtquelle erscheint in den Reflexen. Im Schatten bleiben die schmalen Seiten dunkel. Den kurzen hellen Streifen aus der tatsächlichen Beleuchtung ableiten, damit Metall im Dunkeln nicht von selbst leuchtet.
+
+## Erdreich V2 und helleres Eisen · Entwurf zur Abnahme
+
+[Vorher](Asset-Skripte/Erdreich-V2/Vorher.png) · [Erdwand](Asset-Skripte/Erdreich-V2/Erdwand.png) · [Wiese](Asset-Skripte/Erdreich-V2/Wiese.png) · [Eisen](Asset-Skripte/Erdreich-V2/Eisen.png)
+
+Motive über die Blockgrenzen malen, grosse und kleine Schnörkel mit ruhigeren Flächen abwechseln. Die erdigen Bereiche von Gras und Erde verwenden dieselbe Zeichnung.
+
+### Grünes Schlüsselsteinerz V1 – Entwurf zur Abnahme
+[Schiefer und Runen](Asset-Skripte/Schluesselstein-V1/Seite.png) · [Fackel](Asset-Skripte/Schluesselstein-V1/Erz.png) · [Bruch](Asset-Skripte/Schluesselstein-V1/Treffer3.png) · [Fund](Asset-Skripte/Schluesselstein-V1/Treffer4.png) · [Rucksack](Asset-Skripte/Schluesselstein-V1/Inventar.png)
+Schmalere Fasen als beim Eisen. Geschichtete, teils unmarkierte Platten lassen Raum für die gleich breiten grünen Energiebahnen. Das Rohfragment hat einen freiliegenden grünen Kern zwischen zwei Schieferkappen. Der fertige Waldschlüssel schliesst den Kern räumlich ein.
+
+### Schlüsselsteinerz V2 – zur Abnahme
+[Detail](Asset-Skripte/Schluesselstein-V2/Detail.png) · [Bewegung](Asset-Skripte/Schluesselstein-V2/Energie.mp4) · [Fackel](Asset-Skripte/Schluesselstein-V2/Erz.png)
+Rechteckige Silhouette, leicht geneigte Gruppen und einzelne Überlagerungen. Die Schichten dürfen sich gegeneinander verschieben. In den gleich breiten Rillen bewegen sich grüne bis gelbliche Lichtpunkte mit unterschiedlichem Tempo.
+
+### Schlüsselstein V3
+[Hand](Asset-Skripte/Schluesselstein-V3/Hand.png) · [Rucksack](Asset-Skripte/Schluesselstein-V3/Rucksack.png)
+Schichten beim Erz und beiden Fundstücken nur dezent sichtbar halten. Die grüne Energie und die Silhouette prägen den ersten Eindruck.
+
+### Eisenfund V1 – zur Abnahme
+[Hand links](Asset-Skripte/Eisenfund-V1/Hand0.png) · [Hand rechts](Asset-Skripte/Eisenfund-V1/Hand1.png) · [Rucksack](Asset-Skripte/Eisenfund-V1/Rucksack.png)
+Kompakte Stufenform, oben querliegendes Erzstück. Die Miniatur kommt direkt aus dem 3D-Modell.
+
+### Laub V2 – zur Abnahme
+[Vorher](Asset-Skripte/Laub-V2/AltFront.png) · [Nachher](Asset-Skripte/Laub-V2/NeuFront.png) · [Krone](Asset-Skripte/Laub-V2/NeuKrone.png)
+Ein grosser weicher Würfel und einzelne kleine Blätter pro Gruppe. Zwischen den Gruppen sollen Stamm und Himmel sichtbar bleiben.
+
+### Laub V3 – zur Abnahme
+[Schräg](Asset-Skripte/Laub-V3/LaubBaum.png) · [Vorne](Asset-Skripte/Laub-V3/LaubFront.png) · [Hinten](Asset-Skripte/Laub-V3/LaubHinten.png)
+Laub in der Höhe versetzt um den Stamm führen. Zwischen den Gruppen Holz sichtbar lassen.
+
+### Laub V4 – zur Abnahme
+[Gesamt](Asset-Skripte/Laub-V4/RingeBaum.png) · [Krone](Asset-Skripte/Laub-V4/RingeKrone.png)
+Lockere versetzte Ringe auch ohne direkten Astkontakt. Weich gerundete Blattwürfel mit mehreren Grüntönen.
+
+### Laub V5 – zur Abnahme
+[Seite](Asset-Skripte/Laub-V5/SchirmLinks.png) · [Gesamt](Asset-Skripte/Laub-V5/SchirmBaum.png)
+Vier Schirme, unten am breitesten. Jeder beginnt hoch am Stamm und wölbt sich zum Rand nach unten. Eigener kleiner Blattschopf an der Spitze.
+
+### Laub V6 – zur Abnahme
+[Drei gleich hohe Bäume](Asset-Skripte/Laub-V6/WildGruppe.png) · [Krone](Asset-Skripte/Laub-V6/WildKrone.png)
+Vier Schirme mit wechselnder Dichte, einzelnen längeren Spitzen und kleinen Öffnungen.
+
+### Laub V7 – zur Abnahme
+[Baumgruppe](Asset-Skripte/Laub-V7/Wild7Gruppe.png) · [Spielerhöhe](Asset-Skripte/Laub-V7/Wild7Front.png)
+Zwischenräume mit einzelnen versetzten Blattwürfeln zum Stamm hin überbrücken. Teilweise freie Sicht auf die Rinde erhalten.
+
+### Laub V8
+[Baumgruppe](Asset-Skripte/Laub-V8/Wild8Gruppe.png) · [Spielerhöhe](Asset-Skripte/Laub-V8/Wild8Front.png)
+Vier Schirme mit etwas dichteren Zwischentrieben und sichtbarem Stamm.

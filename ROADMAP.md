@@ -203,3 +203,54 @@ Normale Erdblöcke an die Graskante angeglichen. Nächster Abgleich für Hand un
 - V22 Holzdetails und globale Bildqualität verglichen. Nächster Test ist die Bildruhe bei langsamer Kamerafahrt im Vollbild.
 
 - Visuelle Stilreferenzen in STILREFERENZEN.md hinterlegt. Kamerafahrt im Fenster geprüft. Nächster Schritt ist der Vollbild-Leistungstest im Wald.
+
+### Sonnenhain · V8
+- Naturstein, Erde, Gras und Steinbrick mit drei weich gefasten 3D-Bruchstufen im Hauptspiel integriert und lokal getestet. Vor der Übertragung auf Erze die Bruchkanten im normalen Spiellicht abnehmen.
+
+### Sonnenhain · Eisenerz V1
+- V8-Bruch, räumliche Metallauflagen und diagonaler Glanz integriert. Abbau und Inventar lokal geprüft. Visuelle Abnahme in der Höhle offen.
+
+### Sonnenhain · Eisenerz V2
+- Überlappende Metallstücke, variierende Rundungen und überarbeitete Lichtkanten im Spiel getestet. Gestalterische Abnahme offen.
+
+### Sonnenhain · Eisenerz V3
+- Material im Burgkeller mit Handfackel geprüft und Reflexe auf die jeweilige Beleuchtung abgestimmt. Visuelle Abnahme offen.
+
+### Erdreich V2 und helleres Eisen
+- Weltübergreifende Texturkoordinaten für Erde und Gras lokal geprüft. Sichtabnahme der neuen Verteilung und der helleren Eisenfarbe offen.
+
+### Schlüsselsteinerz V1
+- Im Burgkeller spielbar. Abbau, Rucksack, Schmiederezept und Neuladen geprüft. Sichtabnahme der Leuchtstärke und Formen offen.
+
+### Schlüsselsteinerz V2
+- Schichtung, Neigungen und animierte Lichtbahnen im Keller getestet. Visuelle Abnahme offen.
+
+### Schlüsselstein V3
+- Modelle und Rucksack aktualisiert. Sichtabnahme der dezenten Schichtung offen.
+
+### Eisenfund V1
+- Abbau, beide Hände, Rucksack und Ofen geprüft. Sichtabnahme offen.
+
+### Laub V2
+- Lockerere Kronen aus drei Blickwinkeln geprüft. Sichtabnahme im Wald offen.
+
+### Laub V3
+- Rundumverteilung im Spiel geprüft, Sichtabnahme offen.
+
+### Laub V4
+- Kreisförmige Abschnitte und kürzere Äste getestet. Sichtabnahme offen.
+
+### Laub V5
+- Vier gewölbte Schirme mit abgestufter Breite und kleiner Spitze. Sichtabnahme offen.
+
+### Laub V6
+- Variation der vier Schirme an drei Standorten geprüft. Sichtabnahme offen.
+
+### Laub V7
+- Blätter zwischen Schirmen ergänzt, Sichtabnahme offen.
+
+### Laub V8
+- Zwischenräume leicht aufgefüllt, Baumgestaltung abgeschlossen.
+
+### Teamstand nach Laub V8
+- Baum freigegeben. Aktueller Einstieg und offene Prüfungen in [UEBERGABE.md](UEBERGABE.md).

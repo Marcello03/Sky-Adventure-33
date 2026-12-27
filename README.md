@@ -1,5 +1,7 @@
 # Sonnenhain · Sky-Adventure-33
 
+[Aktuelle Team- und KI-Übergabe mit Spielstand, Quellen und Vergleichsbildern](UEBERGABE.md)
+
 **Die aktuelle Vollversion ist [Spiel/project.godot](Spiel/project.godot).** Die älteren Projektdateien im Stammverzeichnis, unter Verlauf und in der Figurenprobe sind Archivstände.
 
 1. In GitHub Desktop Sky-Adventure-33 klonen oder auf main mit Fetch origin und Pull aktualisieren.

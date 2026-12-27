@@ -201,7 +201,7 @@ static func greenery(ground:bool,variant:=0) -> Mesh:
 	if models.has(key):return models[key]
 	var surface=SurfaceTool.new()
 	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var cube=VOX.build(VOX.SIDES,null,Vector3.ONE,.12,2).surface_get_arrays(0)
+	var cube=VOX.build(VOX.SIDES,null,Vector3.ONE,.12 if ground else .185,2 if ground else 3).surface_get_arrays(0)
 	var corners:PackedVector3Array=cube[Mesh.ARRAY_VERTEX]
 	var normals:PackedVector3Array=cube[Mesh.ARRAY_NORMAL]
 	var pieces=[]
@@ -213,20 +213,54 @@ static func greenery(ground:bool,variant:=0) -> Mesh:
 				var at=Vector3(.045*j,-.51,.68).rotated(Vector3.UP,angle)+rot.y*size.y*.48
 				pieces.append([at,rot,size,Color("97d63a") if j==0 else Color("64b52f")])
 	else:
-		# Overlapping larger cubes with a few small detached buds.
+		# One central leaf per harvestable cell. Stagger the satellites
+		# around it so adjacent clusters leave windows onto the trunk.
 		var rng=RandomNumberGenerator.new()
 		rng.seed=9087+variant*131
-		var colors=["52b634","77ce33","48ac39","369943","60bc2a","93d839","47ad36"]
-		var offsets=[Vector3.ZERO,Vector3(-.28,.26,.07),Vector3(.32,.03,.31),
-			Vector3(.15,-.24,-.32),Vector3(-.28,-.17,.38),Vector3(.21,.34,-.19),
-			Vector3(.78,-.37,.28)]
-		var sizes=[.98,.74,.63,.64,.58,.41,.24]
-		for j in range(7 if variant%2==0 else 6):
-			var rot=Basis.from_euler(Vector3(rng.randf_range(-.31,.31),rng.randf_range(-.62,.62),rng.randf_range(-.36,.36)))
-			var at=offsets[j]+Vector3(rng.randf_range(-.07,.07),rng.randf_range(-.08,.08),rng.randf_range(-.09,.09))
-			if variant>=3:at.y-=.32*at.x
-			var size=Vector3(rng.randf_range(.9,1.13),rng.randf_range(.73,1.02),1.)*sizes[j]
-			pieces.append([at,rot,size,Color(colors[j])])
+		var colors=["52b634","77ce33","48ac39","369943","60bc2a","93d839"]
+		var side=1. if variant%2==0 else -1.
+		# Shallow near the centre, steep at the drooping outer rim.
+		var offsets=[Vector3.ZERO,Vector3(-.49,.20,.07*side),Vector3(.38,-.42,-.083*side)]
+		var sizes=[.62,.50,.48]
+		var count=3
+		# Short sprays, a solitary leaf, trailing tips and side shoots.
+		if variant in [0,1,2]:
+			count=2
+			sizes=[.54,.43]
+		elif variant==3:
+			count=1
+			sizes=[.58]
+		elif variant in [4,5,6,7]:
+			count=4
+			if variant<6:
+				offsets.append(Vector3(.52,-.88,.14*side))
+				sizes.append(.31)
+			else:
+				offsets.append(Vector3(.17,-.21,.49*side))
+				sizes.append(.39)
+		elif variant>=13:
+			# Keep these leaves on the same harvestable mesh as the spray.
+			var reach=rng.randf_range(.79,1.14)
+			var drift=rng.randf_range(.14,.46)*side
+			offsets=[Vector3.ZERO,Vector3(-.43,.18,-.09*side),
+				Vector3(-.16,-reach,drift)]
+			sizes=[.6,.47,rng.randf_range(.41,.61)]
+			if variant%3!=1:
+				offsets.append(Vector3(.24,-.46,.16*side))
+				sizes.append(.43)
+			if variant%3==0:
+				offsets.append(Vector3(-.34,-reach-.47,drift*.45))
+				sizes.append(.34)
+			count=offsets.size()
+		elif variant==12:
+			offsets=[Vector3.ZERO,Vector3(.25,-.26,.17),Vector3(-.27,-.22,-.13)]
+			sizes=[.68,.48,.49]
+		for j in count:
+			var rot=Basis.from_euler(Vector3(rng.randf_range(-.18,.18),rng.randf_range(-.36,.36),rng.randf_range(-.22,.22)))
+			var at=offsets[j]+Vector3(rng.randf_range(-.05,.05),rng.randf_range(-.06,.06),rng.randf_range(-.05,.05))
+			if variant!=12:rot=Basis(Vector3.FORWARD,[.28,.08,.48,.21,.12][j])*rot
+			var size=Vector3(rng.randf_range(.91,1.11),rng.randf_range(.82,1.07),1.)*sizes[j]
+			pieces.append([at,rot,size,Color(colors[(variant*2+j)%6])])
 	for piece in pieces:
 		for i in cube[Mesh.ARRAY_INDEX]:
 			var p=corners[i]

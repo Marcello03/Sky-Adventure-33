@@ -163,7 +163,7 @@ func _refresh_block(cell: Vector3i) -> void:
 	var kind: int = body.get_meta("kind")
 	if visual.has_meta("intact"):
 		visual.set_meta("intact",visual.mesh)
-		visual.mesh=STONE_BREAK.build(visual.mesh,visual.get_meta("stage"),visual.get_meta("impact"))
+		visual.mesh=_broken_mesh(2 if kind==8 or _is_iron(body) else kind,visual.mesh,visual.get_meta("stage"),visual.get_meta("impact"))
 	if expanded_home and abs(cell.x)<32 and kind in [4,5] and tree_shapes.has(cell) and not body.get_meta("placed",false):
 		HAIN.dress(visual,cell,tree_shapes)
 		if kind==4 and cut_wood.has(cell):
@@ -1130,7 +1130,11 @@ func _build_hand(held: Node3D, item: String) -> void:
 			tool.rotation=Vector3(0,PI-.15,PI)
 			tool.position=Vector3(0,-.116,0)
 			return
-		if item in ["storm_ingot","ore","ingot","fragment"] or item.ends_with("_ore") or item.ends_with("_bar") or item.ends_with("_key") or item=="keystone":
+		if item=="ore":
+			tool.position=Vector3(0,.153,0)
+			tool.basis=Basis(Vector3.RIGHT,.59)*Basis(Vector3.UP,-.24)*.36
+			return
+		if item in ["storm_ingot","ingot","fragment"] or item.ends_with("_ore") or item.ends_with("_bar") or item.ends_with("_key") or item=="keystone":
 			tool.scale = Vector3.ONE*.56
 			tool.position.y=.11
 			return
@@ -1398,6 +1402,8 @@ func _pose(side: int, delta: float) -> void:
 	elif hand.shown.ends_with("_pick") or hand.shown.ends_with("_axe") or sword:
 		held.position+=Vector3(.072,-.112,-.032)*idle
 		held.rotation+=Vector3(.08,.11,.37)*idle
+	elif hand.shown in ["fragment","keystone","ore"]:
+		held.position=held.position.lerp(Vector3(minf(.48,.29*get_viewport().get_visible_rect().size.aspect()),-.38+bob,-.82),idle)
 	elif hand.shown=="" or hand.shown in CRAFT.BLOCKS:
 		var rim:=clampf(.385*get_viewport().get_visible_rect().size.aspect(),.46,1.08)
 		var height:=-.309 if hand.shown=="" else -.375
@@ -1770,7 +1776,7 @@ func _apply_impact(hit: Dictionary, tool: String) -> void:
 	var ratio := minf(float(strikes) / 12.0, 1.0)
 	mine_bar.value = ratio
 	mine_bar.visible = ratio < 1.0
-	_impact_effect(hit.position, hit.normal, kind)
+	_impact_effect(hit.position, hit.normal, 2 if _is_iron(block) else kind,"",strikes>=12)
 	if strikes >= 12:
 		_break_block(cell, block, kind)
 	else:
@@ -1804,6 +1810,34 @@ func _chop_tree(block:StaticBody3D, cell:Vector3i, tool:String, hit:Dictionary):
 	kick.tween_property(mesh,"position",rest,.14).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 const STONE_BREAK=preload("res://stone_break.gd")
+# Only load a damaged model once, when first struck.
+const BREAK_TYPES={0:"Erde",1:"Grasblock",2:"Naturstein",6:"Steinbrick",10:"Steinbrick"}
+var broken_meshes: Dictionary = {}
+func _broken_mesh(kind:int, original:Mesh, stage:int, normal:Vector3) -> Mesh:
+	var key:=kind*4+stage
+	if broken_meshes.has(key): return broken_meshes[key]
+	var path:="res://art/bruch_v8/%s_%d.glb" % [BREAK_TYPES[kind],stage]
+	var packed:=load(path) as PackedScene
+	if packed:
+		var scene:=packed.instantiate()
+		var nodes:=scene.find_children("*","MeshInstance3D",true,false)
+		if scene is MeshInstance3D: nodes.push_front(scene)
+		if not nodes.is_empty():
+			var mesh:Mesh=nodes[0].mesh
+			# Keep world-space pigment continuous across a hit. Only the core is new.
+			mesh=mesh.duplicate()
+			var skin:=material_cache[kind].duplicate() as ShaderMaterial
+			skin.set_shader_parameter("fractured",true)
+			mesh.surface_set_material(0,skin)
+			if kind==6:
+				var core:=StandardMaterial3D.new()
+				core.albedo_color=COLORS[6].darkened(.45)
+				mesh.surface_set_material(1,core)
+			broken_meshes[key]=mesh
+		scene.free()
+	if broken_meshes.has(key): return broken_meshes[key]
+	return STONE_BREAK.build(original,stage,normal)
+
 func _show_damage(block: StaticBody3D, stage: int, normal: Vector3) -> void:
 	# The struck mesh moves independently until the block breaks.
 	var cell: Vector3i = block.get_meta("cell")
@@ -1812,7 +1846,8 @@ func _show_damage(block: StaticBody3D, stage: int, normal: Vector3) -> void:
 		terrain_batches.flush(self)
 	var visual: MeshInstance3D = block.get_node("Visual")
 	var model := visual as Node3D
-	if block.get_meta("kind") in [0,1,2] and visual.mesh!=null:
+	var rock_kind:int=2 if block.get_meta("kind")==8 or _is_iron(block) else block.get_meta("kind")
+	if rock_kind in BREAK_TYPES and visual.mesh!=null:
 		var marker:=visual.get_node_or_null("Fracture")
 		if marker==null:
 			marker=Node.new()
@@ -1824,7 +1859,7 @@ func _show_damage(block: StaticBody3D, stage: int, normal: Vector3) -> void:
 			visual.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 		visual.set_meta("impact",normal)
 		visual.set_meta("stage",stage)
-		visual.mesh=STONE_BREAK.build(visual.get_meta("intact"),stage,normal)
+		visual.mesh=_broken_mesh(rock_kind,visual.get_meta("intact"),stage,normal)
 	elif visual.mesh != null:
 		var fracture := visual.get_node_or_null("Fracture") as MeshInstance3D
 		if fracture == null:
@@ -1859,7 +1894,7 @@ func _show_damage(block: StaticBody3D, stage: int, normal: Vector3) -> void:
 
 func _impact_effect(at: Vector3, normal: Vector3, kind: int, timber_tool:="", broken:=false) -> void:
 	impact_sound.global_position = at
-	impact_sound.pitch_scale = randf_range(1.2, 1.43) if kind in [2, 3, 6] else randf_range(0.79, 0.98)
+	impact_sound.pitch_scale = randf_range(1.2, 1.43) if kind in [2, 3, 6, 8] else randf_range(0.79, 0.98)
 	impact_sound.play()
 	var fragment_root := Node3D.new()
 	add_child(fragment_root)
@@ -1886,9 +1921,11 @@ func _impact_effect(at: Vector3, normal: Vector3, kind: int, timber_tool:="", br
 			arc.tween_property(flake,"scale",Vector3.ZERO,.19).set_delay(.24)
 		get_tree().create_timer(.46).timeout.connect(fragment_root.queue_free)
 		return
-	var tint:Color=Color("#438f9a") if kind==2 else COLORS[kind]
-	for index in range(12 if gleam or kind==2 else 5):
+	var tint:Color=Color("#5386bc") if kind==2 else COLORS[kind]
+	var burst:=broken and kind in BREAK_TYPES
+	for index in range(16 if burst else (12 if gleam or kind==2 else 5)):
 		var chip := PROPS.box(fragment_root, Vector3(0.061, 0.043, 0.052), Vector3.ZERO, tint.lightened(randf_range(.04,.23)))
+		if burst: chip.scale*=randf_range(.85,1.85)
 		if gleam:
 			var mat:=StandardMaterial3D.new()
 			mat.emission_enabled=true
@@ -1927,25 +1964,30 @@ func _break_block(cell: Vector3i, block: StaticBody3D, kind: int) -> void:
 func _drop_block(cell: Vector3i, item: String) -> void:
 	# Credit the item in the same save as the removed cell. The flight is purely visual.
 	_gain(item,1)
-	if item=="stone":
-		_fly_stone(Vector3(cell))
+	if item in ["stone","fragment","ore"]:
+		_fly_pickup(Vector3(cell),item)
 	else:
 		_fly_item(Vector3(cell),item)
 
 var stone_pickup_mesh:ArrayMesh
-func _fly_stone(origin:Vector3) -> void:
-	if stone_pickup_mesh==null:
+func _fly_pickup(origin:Vector3,item:String) -> void:
+	if item=="stone" and stone_pickup_mesh==null:
 		var mat:=material_cache[2].duplicate() as ShaderMaterial
 		mat.set_shader_parameter("stone_pickup",true)
 		stone_pickup_mesh=VOXEL_MESH.build(SIDES,mat,Vector3.ONE,.051,6)
-	var drop:=MeshInstance3D.new()
-	drop.mesh=stone_pickup_mesh
-	drop.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var drop:Node3D
+	if item in ["fragment","ore"]:
+		drop=TOOLS[item].instantiate()
+	else:
+		var cube:=MeshInstance3D.new()
+		cube.mesh=stone_pickup_mesh
+		cube.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		drop=cube
 	add_child(drop)
 	drop.position=origin
 	drop.scale=Vector3.ONE*.32
 	var landing:=get_viewport().get_visible_rect().size
-	var slot:=equipped.find("stone")
+	var slot:=equipped.find(item)
 	landing.x=landing.x*.5-283+slot*62 if slot>=0 else landing.x*.5-344
 	landing.y-=81
 	var peak:=origin+origin.direction_to(camera.global_position)*.72+Vector3.UP*.29
@@ -1954,7 +1996,10 @@ func _fly_stone(origin:Vector3) -> void:
 		var to_pack:=smoothstep(.29,1.,t)
 		var size:=lerpf(.32,.68,smoothstep(0.,.25,t))
 		drop.scale=Vector3.ONE*lerpf(size,.008,to_pack)
-		drop.rotation=Vector3(.42*t,1.54*t,-.31*t)
+		if item in ["fragment","ore"]:
+			drop.global_basis=camera.global_basis*Basis.from_euler(Vector3(.28,.65*t-.4,-.12))*drop.scale.x
+		else:
+			drop.rotation=Vector3(.42*t,1.54*t,-.31*t)
 		var rise:=origin.lerp(peak,smoothstep(0.,.35,t))
 		drop.position=rise.lerp(camera.project_position(landing,.45),to_pack)
 	,.0,1.,.57)
@@ -2221,7 +2266,7 @@ func _fell_supported(cut:Vector3i, normal:Vector3) -> int:
 			pending.append(p)
 			if not blocks.get(p) is StaticBody3D:continue
 			var body:StaticBody3D=blocks[p]
-			var leaf:bool=tree_shapes.get(p) is String
+			var leaf:bool=tree_shapes.get(p) is String or tree_shapes.get(p) is Transform3D
 			if body.get_meta("placed",false) or body.get_meta("kind")!=(5 if leaf else 4):continue
 			var part:MeshInstance3D=body.get_node("Visual")
 			if part.mesh!=null:

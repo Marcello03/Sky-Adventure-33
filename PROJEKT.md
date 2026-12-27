@@ -463,3 +463,81 @@ Godot 4.7.2 auf Apple M3 in isolierter Menü-Testwelt Rinde18_33. Identische Kam
 
 ### Stilreferenzen und Kamerafahrt
 STILREFERENZEN.md verbindet die gestalterischen Entscheidungen mit Spielbildern und Quellen. AGENTS.md und GESTALTUNG.md verweisen für künftige Aufgaben darauf. Keine neue Modelländerung. Godot 4.7.2, Apple M3, isolierter Menüstart unter Rinde18_33 bei 1280 × 800. Kamerafahrt über 61 Bilder abgeschlossen. Anfang, Mitte und Ende zeigen durchgehend erkennbare Rinde und geschlossene Anschlüsse. Bilder und Test unter Asset-Skripte/Klarheit-V22. Einzelbilder belegen keine durchgängige Flimmerfreiheit. Vollbildleistung bleibt offen.
+
+## Sonnenhain · Blockbruch V8 · 27.12.2026
+
+Aus dem bereitgestellten Sonnenhain-V7-Generator entstanden in Blender 5.3.1 vier Modellreihen mit je vier Zuständen. In Asset-Skripte/Bruch-V8 liegen Generator, Blender-Szene (Bilder 1–100 Abbau, 110 Vergleich, 120 Steinbruch) und Bildvergleiche. Für einen erneuten Export im Hintergrund SONNENHAIN_OUT auf einen separaten Ausgabeordner setzen. Die Modelle liegen darin unter Bruchlabor/sonnenhain/modelle.
+
+Spiel/main.gd und blocks.gdshader verwenden für normalen Naturstein wiederholbare blaue Gesteinsschichten und Relief aus Spiel/art/bruch_v8. Intakte Blöcke behalten das gemeinsame Terrain-Mesh. Spiel/survival.gd lädt beim ersten Treffer je Typ und Stufe das passende Bruchmodell und speichert das Mesh im Arbeitsspeicher. Die Aussenhaut bleibt im Weltmaterial, damit die Zeichnung beim Schlag erhalten bleibt. Der Kern ist abgesetzt. Mauerstein und Türkisziegel teilen sich die Steinbrick-Geometrie. Die Fasen werden pro Fragment berechnet und variieren leicht, damit ein schmaler Splitter den Schliff der grösseren Stücke nicht begrenzt. Werkzeugwerte, Baum, Eisen und Speicherformat bleiben unverändert.
+
+Geprüft in Godot 4.7.2 auf Apple M3, GL Compatibility, 1280 × 800, isoliertes user:// Rinde18_33. Über das Menü neue Insel gestartet, Testreihe per Skript platziert und Treffer über _apply_impact ausgelöst. Fünf Blocktypen, drei Bruchstufen, erneuter Geometrieaufbau, vierter Treffer, Beutezuwachs und Inventar nach erneutem Öffnen bestanden. Scharfkantiger Stein an hartem Material blockiert. Steinaxt auf Erde und Gras aus sechs Richtungen je zwei Treffer. GLB-Grenzen und Flächen auf sechs Seiten geprüft. Vergleich in Bewegung mit identischer Kamerafahrt. Offen bleiben die visuelle Abnahme, Sonderklimata und eine Messung möglicher kurzer Ladepausen beim ersten Treffer.
+
+## Sonnenhain · Eisenerz V1 · 27.12.2026
+
+Beobachtung aus den bereitgestellten Nahaufnahmen und dem Video bei 4,5–5,5 und 6,33–6,59 Sekunden. Breite Metallstücke unterschiedlicher Höhe bleiben am aufbrechenden Gestein. Die Färbung variiert in kleinen, teils versetzten Vierecken. Ein kurzer Lichtreflex erfasst nacheinander die erhabenen Flächen.
+
+Umsetzung in Spiel/iron.gd und iron.gdshader. Acht wiederverwendete Anordnungen aus vier Grundmustern, ein Mesh pro freier Seite, abgerundete Kanten mit annähernd konstanter Breite. Die Platten sind Kinder von Visual und übernehmen dessen Schlagbewegung. Der weisse Streifen wandert in Blickkoordinaten mit je Block versetzter Phase, gewählter Abstand 4,5 Sekunden. Spiel/main.gd und survival.gd verwenden für reguläres Eisen dieselben Terrain- und Bruchmeshes und Splitter wie für Naturstein V8. Die Beute bleibt Erz. Spiel/veins.gd enthält nur noch die bisherige Schlüsselsteinzeichnung.
+
+Test über Menü und neue Insel im isolierten Rinde18_33 unter Godot 4.7.2, Apple M3, GL Compatibility. Kontrollierte Kamerafahrt und vier Steinaxt-Schläge mit bewegtem Handmodell, drei Bruchstufen, unveränderte Metallmeshes nach Geometrieaktualisierung, +1 Erz im Inventar auch nach erneutem Laden. Scharfkantiger Stein abgewiesen. Sechs Seiten verdeckt und erneut freigelegt. Getrennte Darstellung für Schlüsselstein, Gold und ein regionales Erz geprüft. Keine vollständige Expeditionsrunde. Bildabnahme offen. Unter Asset-Skripte/Eisenerz-V1 liegt ein sechssekündiger stummer Spielmitschnitt der Testreihe.
+
+## Sonnenhain · Eisenerz V2
+
+Die Nahaufnahme und das Video bei 4,83–5,22 s zeigen unterschiedlich tiefe Metallgruppen an den Steinrändern. In Spiel/iron.gd liegen Riegel mit verschiedenen Fronttiefen teilweise übereinander. Jede Ecke erhält einen eigenen reproduzierbaren Radius. Spiel/iron.gdshader mischt zwei versetzte Grössen von Metallfacetten mit kurzen polierten Stellen an der Rundung. Einzelne Stücke haben einen gezeichneten, spitz auslaufenden Riss mit heller Gegenkante. Die kleinen Risse bleiben beim Schlag unverändert. Der Stein nutzt weiter die drei V8-Stufen.
+
+Godot 4.7.2 im isolierten Rinde18_33 über neues Menüspiel geprüft. Gleiche Kamerafahrt wie V1, acht Varianten auf seitliche Grenzen und Dreiecksorientierung geprüft, sechs Seiten verdeckt und freigelegt, Schlüsselstein, Gold und Regionalerz separat geprüft. Scharfkantiger Stein blockiert, drei Zwischenzustände mit gleichen Metallmeshes, vierter Axtschlag gibt ein Erz, Beute nach Laden erhalten. Sechs Sekunden Testfahrt unter Asset-Skripte/Eisenerz-V2. Sichtprüfung bei Tageslicht, Höhlenlicht bleibt offen.
+
+## Sonnenhain · Eisenerz V3 · Beleuchtung
+
+Referenzvideo um 7,48 s und 39,65–42,38 s. Im Fackellicht nehmen die zugewandten Metallflächen warme Farben an, die abgewandten Seiten bleiben dunkel. In V2 waren die polierten Kanten selbst im Kontrollbild ohne Licht sichtbar. Spiel/iron.gdshader berechnet in V3 den gerichteten Glanz pro Lichtquelle mit Lichtfarbe, Abschwächung, Einfallswinkel, Blickwinkel und lokaler Rauheit. Intensive Reflexe werden weich begrenzt. Der diagonale Glanz hat keine konstante Eigenleuchtkraft mehr. Unveränderte Geometrie, Fackel und Weltbeleuchtung.
+
+Godot 4.7.2, GL Compatibility, Apple M3. Vergleich in einer separaten Menüwelt Rinde18_33 bei Sonne, Höhlenschatten, warmer Lichtenergie 0,25 / 1,1 / 2,2, kaltem Punktlicht und verschiedenen Abständen. Kontrolltest ohne Licht in abgeschlossener Kammer. In der echten Burgkeller-Geometrie bei (5, −6, −21) Kamerafahrt mit Handfackel und vier Steinaxt-Treffern. Drei Bruchzustände, Beute und erneutes Laden geprüft. Aufnahme unter Asset-Skripte/Eisenerz-V3. Andere Renderer nicht getestet.
+
+## Erdreich V2 und helleres Eisen
+
+Asset-Skripte/erde.py erzeugt aus den V42-Pinseln eine umlaufende Textur für fünf mal fünf Blöcke mit unverändert 512 Pixeln pro Block. Abstände, Auswahl und Grössen der Schnörkel variieren reproduzierbar. Spiel/art/atelier/erde.png und Spiel/blocks.gdshader gemeinsam aktualisieren. Wand und Boden verwenden kontinuierliche Weltkoordinaten. Die Erdschicht unter Gras teilt die Abbildung mit normaler Erde. Grashalme variieren in Breite und Höhe, Wiesentöne in grossen Bereichen. Spiel/iron.gdshader verwendet hellere Silbertöne bei unveränderter Lichtberechnung.
+
+Godot 4.7.2, Apple M3, GL Compatibility, isolierte Menüwelt Rinde18_33. Vergleich einer 19 Blöcke breiten Testwand, gemischter Flächen, Nahansicht und Kamerafahrt. Gegenüberliegende Pixel der Erdtextur weichen je Kanal höchstens 3 von 255 ab. Eisen bei Sonne, Schatten, Fackel und kaltem Licht geprüft. Grössere Erdtextur mit höherem Speicherbedarf, keine Leistungsmessung.
+
+### Grünes Schlüsselsteinerz V1
+- Die fünf Nutzervorlagen zeigen ruhige Schieferflächen neben grün durchzogenen Quadern und ein längliches Rohfragment. Eigene Geometrie und Shader in Spiel/veins.gd und veins.gdshader mit acht ortsfesten Varianten, drei eckigen Motiven und laufenden Helligkeitswechseln. Nur freie Flächen tragen Erz. Die Adern leuchten selbst und sind keine Lichtquellen für die Umgebung.
+- Spiel/main.gd und survival.gd verwenden Naturstein V8 für Träger, Erschütterung und alle Brüche. Der Fund fliegt als Modell zum Rucksack. Spiel/crafting.gd verweist auf die neuen Modelle und Miniaturen in art/finds/green_fragment und green_key. Spiel/campaign.gd nennt grüne Fragmente. Rezept, IDs, Portal und Speicherformat bleiben erhalten.
+- Blender 5.3.1 im Hintergrund mit Asset-Skripte/Schluesselstein-V1/funde.py erzeugt GLB und PNG neben dem Skript. Nur die vier Ausgaben nach Spiel/art/finds übernehmen.
+- Godot 4.7.2, M3 Compatibility, 1280×800, isoliertes user:// Rinde18_33 über Menü. Vergleich mit Fackel bei gleicher Kamera, Kamerafahrt ohne Fackel. Am Kellerblock (3,-6,-27) Treffer per Testskript ausgelöst. Scharfer Stein blockiert, drei V8-Bruchnetze samt stabilem Erz nach Neuberechnung geprüft, vierter Axttreffer gibt ein Fragment. Zwei Testfragmente ergänzt, Waldschlüssel geschmiedet und Schlüsselbestand sowie abgebauten Block nach Neuladen geprüft. Portalreise und andere Schlüsselvarianten nicht getestet. Abschliessende Farbwortkorrektur im Hinweis separat vorgenommen.
+
+### Schlüsselsteinerz V2
+Die Nahaufnahme zeigt leicht schiefe, stellenweise ineinander gewachsene Quader. V1 wirkte zu regelmässig. Spiel/veins.gd variiert Neigung, Grösse und Lage in 24 ortsfesten Kombinationen. Unterschiedliche Tiefen bei überlappenden Stücken halten die Vorderflächen getrennt. Spiel/veins.gdshader zeichnet versetzte Schichten, kurze Bruchlinien und gerichtete Lichtimpulse entlang der eckigen Kanäle. Die dunkleren Stücke bleiben frei von Runen. Fund und Rezept unverändert.
+Godot 4.7.2 auf M3, Compatibility, 1280 × 800, isolierter Menüstart in Rinde18_33. Vergleich mit V1 aus gleicher Kamera mit und ohne Fackel, Nahfahrt, Werkzeugblockade, vier Axttreffer, Mesh-Erhalt bei Neuberechnung, Ertrag, Schmieden und Neuladen bestanden. Kein Leistungstest bei grossen Erzfeldern.
+
+### Schlüsselstein V3
+Schiefer im Erzshader veins.gdshader auf 39 % des bisherigen Schichtkontrasts reduziert. crafting.gd lädt für die zwei grünen Funde Szenen unter art/finds mit keystone_flow.gd und gemeinsamem Shader. Modellkoordinaten halten das bewegte Licht beim Tragen am Objekt. survival.gd passt Grösse und Lage an. Blender 5.3.1 mit Asset-Skripte/Schluesselstein-V3/funde.py erzeugt GLB und statische PNG für den Rucksack.
+Godot 4.7.2 Compatibility 1280 × 800 in isolierter Kopie über Menü. Kellerabbau, Schmieden mit ergänzten Testfragmenten, beide Hände, Inventar und erneutes Laden geprüft. Andere Seitenverhältnisse und Portalreise offen.
+
+### Eisenfund V1
+Das Inventarbild zeigt einen kompakten Stapel. Fünf leicht versetzte Metallstücke mit hellen Fasen und dezenten rechteckigen Farbflächen bilden einen Fund. Blender 5.3.1 mit Asset-Skripte/Eisenfund-V1/eisen.py erzeugt ore.glb und die konturierte Miniatur ore.png für Spiel/art/finds. Spiel/survival.gd verwendet das Modell im Flug und auf der offenen Hand. Erzblock und Barren bleiben unverändert.
+Godot 4.7.2 Compatibility, 1280 × 800, Menü mit isoliertem user:// Rinde18_33. Testblock per vier Axttreffern abgebaut. Ausbeute eins, für den Rucksackvergleich auf 14 ergänzt. Beide Hände bei Tageslicht, Rucksack, Schmelzen eines Barrens und Erzbestand nach erneutem Laden geprüft. Höhlenbeleuchtung am Fund offen.
+
+### Laub V2
+Spiel/waldrinde.gd erzeugt je natürlicher Blattgruppe zwei bis vier kleinere, leicht geneigte Würfel mit versetzten Höhen. So bleiben Lücken zum Stamm. Bodenbewuchs, Laubzellen, Kollision und Holz bleiben unverändert. Godot 4.7.2 Compatibility, isolierter Menüstart Rinde18_33, 1280 × 800. Vergleich desselben zehn Blöcke hohen Testbaums aus drei festen Blickwinkeln. Keine separate Abbauprüfung.
+
+### Laub V3
+Spiel/hain.gd versetzt äussere Gruppen zum Stamm und ergänzt an unteren Ästen seitliche Blattbüschel als Teil des Astes. Spiel/waldrinde.gd erzeugt für innere Gruppen versetzte Blätter zu beiden Nachbarseiten. Keine neuen Blockzellen. Isolierter Menüstart Godot 4.7.2 Compatibility, 1280 × 800. Zehn Block hoher Testbaum aus fünf Winkeln geprüft. Baumabbau nicht erneut getestet.
+
+### Laub V4
+Spiel/hain.gd verteilt die vorhandenen Blattzellen auf versetzte Kreisabschnitte und verkürzt Äste auf 55 Prozent. Versatz als Vector3 in tree_shapes. waldrinde.gd und hain.gdshader runden Blattwürfel stärker und variieren Grünflächen. main.gd und survival.gd berücksichtigen die neuen Positionen für Markierung und Falllogik. Speicherzellen und Zuordnung zu Ästen bleiben erhalten. Godot 4.7.2 Compatibility über isolierten Menüstart bei 1280 × 800. Fünf Perspektiven am Testbaum, 34 Trefferzentren geprüft, direkt ausgelöste Fällroutine ab Höhe vier entfernt alle Blätter. Keine Spielstandmigration oder manuelle Klickprüfung.
+
+### Laub V5
+Vier gewölbte Schirme und ein eigener Blattschopf. Spiel/hain.gd verteilt bestehende Blattzellen auf vier Höhen und richtet die Gruppen radial aus. Spiel/waldrinde.gd senkt die äusseren Würfel ab. Spiel/survival.gd erkennt die neuen Transform3D-Einträge beim Fällen. Godot 4.7.2 Compatibility im isolierten Menüstart, 1280 × 800. Fünf Blickwinkel, 34 Trefferzentren und Fallroutine am zehn Blöcke hohen Testbaum geprüft. Alte Spielstände nicht separat getestet.
+
+### Laub V6
+Spiel/hain.gd variiert Neigung, Höhe, Breite und Lücken pro Schirm mit lokalem, standortabhängigem Zufall. Spiel/waldrinde.gd erzeugt ein bis vier Blattwürfel pro Gruppe mit Einzelblättern, Seiten und Hängespitzen. Blockzahl und Abhängigkeiten bleiben gleich. Godot 4.7.2 Compatibility, isolierter Menüstart, drei gleich hohe Testbäume. 95 Trefferzentren geprüft, Fallroutine für alle drei ab Höhe vier erfolgreich. Kein separater Test alter Spielstände.
+
+### Laub V7
+Spiel/hain.gd variiert Höhe und Breite der Schirme stärker und wählt standortabhängige Zwischentriebe. Spiel/waldrinde.gd ergänzt einzelne Blätter und kurze hängende Gruppen zum Stamm hin. Sie gehören zum vorhandenen Blattmesh ohne eigene Trefferfläche. Godot 4.7.2 Compatibility im isolierten Menüstart, drei Testbäume, 95 Trefferzentren und Fallroutine geprüft.
+
+### Laub V8
+Spiel/hain.gd wählt für 11 von 16 statt 9 von 16 Zufallswerten Zwischentriebe. Schirmform unverändert. Godot 4.7.2 isoliert über Menü, drei Testbäume mit V7 verglichen, 95 Trefferzentren und Fällroutine geprüft.
+
+### Teamübergabe nach Laub V8
+Laub V8 ist gestalterisch freigegeben. UEBERGABE.md bündelt den aktuellen Stand der Grafik, Quelldateien, Prüfungen und offenen Punkte. README.md und AGENTS.md verlinken den Einstieg. Spielstände bleiben lokal.
+
+Frischer Import des vorgemerkten Spielordners mit Godot 4.7.2 Compatibility in isoliertem Nutzerverzeichnis ohne gemeldete Importfehler. Testwelt über Menü gestartet, 95 Blattgruppen und Fällroutine geprüft. Alle Links in UEBERGABE.md mit Git-Dateiliste abgeglichen. Kein vollständiger Durchspieltest.

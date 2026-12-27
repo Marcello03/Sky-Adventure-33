@@ -88,7 +88,7 @@ const RECIPES := {
 
 const MODELS := {
 	"ingot":preload("res://art/finds/ingot.glb"),
-	"fragment":preload("res://art/finds/fragment.glb"),
+	"fragment":preload("res://art/finds/green_fragment.tscn"),
 	"ore":preload("res://art/finds/ore.glb"),
 	"sharp":preload("res://art/finds/sharp.glb"),
 	"wild_blade":preload("res://art/realms/wild_blade.glb"),
@@ -110,7 +110,7 @@ const MODELS := {
 	"grove_ore":preload("res://art/realms/grove_ore.glb"),
 	"grove_vest":preload("res://art/realms/grove_vest.glb"),
 	"grove_bar":preload("res://art/realms/grove_bar.glb"),
-	"keystone":preload("res://art/realms/grove_key.glb"),
+	"keystone":preload("res://art/finds/green_key.tscn"),
 	"bow": preload("res://art/archery/bow.glb"),
 	"arrow": preload("res://art/archery/arrow.glb"),
 	"tempest": preload("res://art/archery/tempest.glb"),
@@ -156,7 +156,7 @@ const ILLUSTRATIONS := {
 	"grove_ore":preload("res://art/realms/grove_ore.png"),
 	"grove_vest":preload("res://art/realms/grove_vest.png"),
 	"grove_bar":preload("res://art/realms/grove_bar.png"),
-	"keystone":preload("res://art/realms/grove_key.png"),
+	"keystone":preload("res://art/finds/green_key.png"),
 	"bow": preload("res://art/archery/bow.png"),
 	"arrow": preload("res://art/archery/arrow.png"),
 	"tempest": preload("res://art/archery/tempest.png"),
@@ -177,7 +177,7 @@ const ILLUSTRATIONS := {
 	"storm_pick": preload("res://art/arsenal/storm_pick.png"),
 	"storm_sword": preload("res://art/arsenal/storm_sword.png"),
 
-	"fragment": preload("res://art/finds/fragment.png"),
+	"fragment": preload("res://art/finds/green_fragment.png"),
 
 	"gold": preload("res://art/voyage/gold.png"),
 	"gold_vein": preload("res://art/voyage/gold.png"),

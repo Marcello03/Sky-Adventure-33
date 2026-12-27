@@ -59,8 +59,8 @@ func _ready() -> void:
 		var material := ShaderMaterial.new()
 		material.shader = BLOCK_SHADER
 		if kind==2:
-			material.set_shader_parameter("stone_cap",preload("res://art/atelier/stone_cap.png"))
-			material.set_shader_parameter("stone_wall",preload("res://art/atelier/stone_wall.png"))
+			material.set_shader_parameter("fels_color",preload("res://art/bruch_v8/Fels_Farbe.png"))
+			material.set_shader_parameter("fels_normal",preload("res://art/bruch_v8/Fels_Normal.png"))
 		if kind in [0, 1]:
 			material.set_shader_parameter("clay", preload("res://art/atelier/erde.png"))
 		if kind == 1:
@@ -230,8 +230,7 @@ func _refresh_geometry(cell: Vector3i) -> void:
 	visual.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF if use_batch else GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 	if exposed.is_empty():
 		visual.mesh = null
-		if body.has_node("Ore"):
-			body.get_node("Ore").queue_free()
+		if body.get_meta("kind") in [3,8,9]:_clear_ore(body)
 		return
 	var kind: int = body.get_meta("kind")
 	var ground:=-1
@@ -244,9 +243,10 @@ func _refresh_geometry(cell: Vector3i) -> void:
 				ground|=1<<index
 		if blocks.has(above) and blocks[above].get_meta("kind")==4:
 			ground|=16
-	var key := kind * 64 + mask + (ground+1)*2048
+	var rock_kind:=2 if kind==8 or (kind==3 and _is_iron(body)) else kind
+	var key := rock_kind * 64 + mask + (ground+1)*2048
 	if not mesh_cache.has(key):
-		mesh_cache[key] = VOXEL_MESH.terrain(mask, exposed, material_cache[kind], ground)
+		mesh_cache[key] = VOXEL_MESH.terrain(mask, exposed, material_cache[rock_kind], ground)
 	visual.mesh = mesh_cache[key]
 	if kind in [3, 8, 9]:
 		_refresh_ore(body, exposed, kind)
@@ -255,7 +255,7 @@ func _occludes_face(cell: Vector3i) -> bool:
 	return blocks.has(cell)
 
 func _ore_tint(kind:int,_body:Node3D) -> Color:
-	return Color("#bdcfda") if kind==3 else (Color("#63ffcf") if kind==8 else Color("#ffc755"))
+	return Color("#bdcfda") if kind==3 else (Color("#98ff40") if kind==8 else Color("#ffc755"))
 
 func _gem_mesh() -> ArrayMesh:
 	var surface:=SurfaceTool.new()
@@ -272,17 +272,30 @@ func _gem_mesh() -> ArrayMesh:
 	surface.generate_normals()
 	return surface.commit()
 
+func _is_iron(body:Node3D) -> bool:
+	# Regional metals share the item slot but have their own mineral models.
+	return body.get_meta("kind")==3 and _ore_tint(3,body)==Color("#bdcfda")
+
+func _clear_ore(body:Node3D) -> void:
+	for path in ["Ore","Visual/Ore"]:
+		var old:=body.get_node_or_null(path)
+		if old:
+			old.get_parent().remove_child(old)
+			old.queue_free()
+
 func _refresh_ore(body: Node3D, exposed: Array[Vector3i], kind: int) -> void:
-	var old := body.get_node_or_null("Ore")
-	if old != null:
-		body.remove_child(old)
-		old.queue_free()
+	_clear_ore(body)
 	var deposits := Node3D.new()
 	deposits.name = "Ore"
-	body.add_child(deposits)
-	if kind==8 or (kind==3 and _ore_tint(kind,body)==Color("#bdcfda")):
-		preload("res://veins.gd").attach(deposits,exposed,Vector3i(body.position),kind==8)
+	if _is_iron(body):
+		body.get_node("Visual").add_child(deposits)
+		preload("res://iron.gd").attach(deposits,exposed,Vector3i(body.position))
 		return
+	if kind==8:
+		body.get_node("Visual").add_child(deposits)
+		preload("res://veins.gd").attach(deposits,exposed,Vector3i(body.position))
+		return
+	body.add_child(deposits)
 	exposed.shuffle()
 	for face in exposed:
 		var normal := Vector3(face)
@@ -742,6 +755,10 @@ func _physics_process(delta: float) -> void:
 		if hit.collider.has_meta("salvage"):
 			outline.position.y-=.18
 			outline.scale=Vector3(.96,.64,.76)
+		if hit.collider.has_meta("leaf_cluster"):
+			var leaf_bounds:CollisionShape3D=hit.collider.get_node("Bounds")
+			outline.position+=leaf_bounds.position
+			outline.scale=leaf_bounds.scale
 		if hit.collider.has_meta("timber"):
 			var bounds:CollisionShape3D=hit.collider.get_node("Bounds")
 			outline.position+=bounds.position

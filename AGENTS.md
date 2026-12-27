@@ -1,5 +1,7 @@
 # Arbeitsregeln für Sky Adventure
 
+[Aktuelle Team- und KI-Übergabe mit Spielstand, Quellen und Vergleichsbildern](UEBERGABE.md)
+
 Aktive Teamversion ist Sky-Adventure-33 auf main. Nur [Spiel/project.godot](Spiel/project.godot) starten. Die anderen Projektkopien sind Archivstände. [Start und Asset-Build](README.md).
 
 Ziel ist ein vollständiges, eigenständiges Fantasy-Abenteuerspiel mit veränderbaren Voxelwelten. Sichtbare, spielbare Fortschritte und der Erhalt bestehender Spielmechaniken haben Vorrang.

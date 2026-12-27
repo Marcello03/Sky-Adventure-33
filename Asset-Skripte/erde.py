@@ -1,6 +1,7 @@
 """Blender background bake. Extract the V42 soil brush before grass covers it."""
 from pathlib import Path
 import bpy
+import random
 import numpy as np
 
 def bake(root,out):
@@ -51,41 +52,50 @@ def bake(root,out):
     scope={'destination':out,'np':np,'stroke':stroke}
     exec(source,scope)
     size=512
-    canvas=np.ones((size*2,size*2,4),np.float32)
-    # Keep the four original brushes at their native scale. Paint the
-    # footprints across the boundaries instead of clipping at each tile.
+    tiles=5
+    extent=size*tiles
+    canvas=np.ones((extent,extent,4),np.float32)
+    rng=random.Random(4225)
+    # Scatter the original V42 strokes independently of voxel boundaries.
     patches_all=[]
     curls_all=[]
-    for k in range(4):
+    for k in range(tiles*tiles):
         soil,patches,curls=scope['block'](1400+k,exposed=(0,))
+        ox,oy=k%tiles,k//tiles
         patches.extend((1-x,1-y,w,h,-a) for x,y,w,h,a in patches[:])
-        ox,oy=k%2,1-k//2
         patches_all.extend((x+ox,y+oy,w,h,a) for x,y,w,h,a in patches)
-        curls_all.extend([[(x+ox,y+oy,w) for x,y,w in curve] for curve in curls])
-    # Repeat neighbouring strokes at the outer atlas edges as well.
-    u=(np.arange(2*size,dtype=np.float32)+.5)/size
+        shift=rng.uniform(-.24,.24)
+        for i,curve in enumerate(curls):
+            if rng.random() < (.19 if i==0 else .46):
+                continue
+            scale=rng.uniform(.78,1.12)
+            rise=rng.uniform(-.21,.23)
+            curls_all.append([(ox+shift+.5+(x-.5)*scale,oy+rise+y*scale,w*scale)
+                              for x,y,w in curve])
     patches.clear()
     curls.clear()
-    for dx in (-2,0,2):
-        for dy in (-2,0,2):
-            patches.extend((x+dx,y+dy,w,h,a) for x,y,w,h,a in patches_all
-                           if -.6<x+dx<2.6 and -.6<y+dy<2.6)
-    for j in range(0,len(u),32):
-        canvas[j:j+32,:,:3]=soil(u,u[j:j+32,None])
+    # Paint each footprint once, wrapping the pixel indices across all edges.
+    def paint(x,y):
+        region=np.ix_(y%extent,x%extent)
+        base=canvas[region][:,:,:3]
+        canvas[region[0],region[1],:3]=soil((x.astype(np.float32)+.5)/size,
+                                             (y.astype(np.float32)[:,None]+.5)/size,base)
+    canvas[:,:,:3]=soil(np.array([0.]),np.array([[0.]]))
+    for patch in patches_all:
+        x,y,w,h,a=patch
+        pad=int(np.ceil(1.2*np.hypot(w,h)*size))
+        patches[:]=[patch]
+        paint(np.arange(int(x*size)-pad,int(x*size)+pad),
+              np.arange(int(y*size)-pad,int(y*size)+pad))
     patches.clear()
-    # Draw the original relief only inside its footprint, wrapping both axes.
     for curve in curls_all:
         def span(axis):
             low=min(p[axis]-p[2] for p in curve)-.06
             high=max(p[axis]+p[2] for p in curve)+.06
             return np.arange(int(np.floor(low*size)),int(np.ceil(high*size)))
-        x,y=span(0),span(1)
-        region=np.ix_(y%len(u),x%len(u))
         curls[:]=[curve]
-        base=canvas[region][:,:,:3]
-        canvas[region[0],region[1],:3]=soil((x.astype(np.float32)+.5)/size,
-                                             (y.astype(np.float32)[:,None]+.5)/size,base)
-    img=bpy.data.images.new('erde',size*2,size*2,float_buffer=True)
+        paint(span(0),span(1))
+    img=bpy.data.images.new('erde',extent,extent,float_buffer=True)
     img.pixels.foreach_set(canvas.ravel())
     img.filepath_raw=str(out/'erde.png')
     img.file_format='PNG'
